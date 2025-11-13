@@ -1,0 +1,195 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "DataentryReport";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+}
+
+
+<style>
+    .container-fluid {
+        padding: 0 32px 25px 226px;
+    }
+</style>
+<div class="container container-fluid min-h">
+    @if (TempData["MSG"] != null)
+    {
+        <input type="hidden" value="@TempData["MSG"]" id="subscribemsg" />
+    }
+    else
+    {
+        <input type="hidden" value="" id="subscribemsg" />
+    }
+    <div class="row" style="padding:24px;">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header bg-info">
+                    <h4 class="m-b-0 text-white"> Report Search</h4>
+                </div>
+                <div class="card-body">
+                    <h3 class="box-title">Report Search</h3>
+                    <hr class="m-t-0 m-b-40">
+
+                    <div class="card-body">
+                        @using (Html.BeginForm("DataentryReportDetails", "Admin", FormMethod.Post, new { @class = "form-horizontal", @enctype = "multipart/form-data" }))
+                        {
+                            
+
+                            <div class="row" id="firstpart">
+                                <div class="col-md-6">
+                                    <div class="form-group ">
+                                        <label class="control-label text-right ">From Date<span class="require" style="color:red">*</span></label>
+                                        @Html.TextBoxFor(model => model.OnDate, new { @class = "form-control", @required = "true", @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group ">
+                                        <label class="control-label text-right ">To Date<span class="require" style="color:red">*</span></label>
+                                        @Html.TextBoxFor(model => model.OnDate1, new { @class = "form-control", @required = "true", @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                                    </div>
+                                </div>
+                                @*<div class="row" id="secondpart">*@
+                                <div class="col-md-6">
+                                    <div class="form-group ">
+                                        <label class="control-label text-right ">Unit<span class="require" style="color:red">*</span></label>
+                                        @Html.DropDownListFor(model => model.UId, ViewBag.unit as MultiSelectList, "-- Select Unit --", new { @class = "form-control", @required = "true" })
+
+                                    </div>
+                                </div>
+                               
+                                <div class="col-md-6">
+                                    <div class="form-group ">
+                                        <label class="control-label text-right ">Logbook Name<span class="require" style="color:red">*</span></label>
+                                        @Html.DropDownListFor(model => model.Logbook_Id, ViewBag.Loglist as MultiSelectList, "-- Select Logbook --", new { @class = "form-control", @required = "true" })
+
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <hr>
+                            <div class="form-actions">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-offset-3 col-md-9">
+                                                <button type="submit" class="btn btn-success">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6"> </div>
+                                </div>
+                            </div>
+
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+
+
+<script>
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+
+        ],
+        ordering: false
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+         
+        var msg = $('#subscribemsg').val();
+        if (msg != "") {
+
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: msg,
+                showConfirmButton: false,
+                timer: 3000
+            })
+        }
+        $("#Logbook_Id").prop("disabled", true);
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var day = ("0" + today.getDate()).slice(-2);
+        var month = ("0" + (today.getMonth() + 1)).slice(-2);
+        var todayDate = today.getFullYear() + "-" + month + "-" + day;
+        document.getElementById("OnDate").value = todayDate;
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var day = ("0" + today.getDate()).slice(-2);
+        var month = ("0" + (today.getMonth() + 1)).slice(-2);
+        var todayDate = today.getFullYear() + "-" + month + "-" + day;
+        document.getElementById("OnDate1").value = todayDate;
+    });
+</script>
+<script>
+    var s = $('#UId').val();
+    $('#UId').change(function () {
+         
+        var a = $(this).val();
+        $.getJSON('/Admin/Fetchlogbooknew3/' + a, function (data) {
+            var mkeopt = "";
+            if (data != null) {
+                $("#Logbook_Id").prop("disabled", false);
+
+
+                if (data.length > 0) {
+                    //mkeopt = '<option value="">--Select Unit--</option>';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    mkeopt += '<option value="' + result.Logbook_Id + '"> ' + result.Logbook_Name + ' </option>';
+                })
+                $('#Logbook_Id').html(mkeopt);
+            }
+        });
+    });
+</script>
+
+
+

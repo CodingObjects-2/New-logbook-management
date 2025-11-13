@@ -1,0 +1,266 @@
+﻿@model Elogbook.Models.Logbook
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_layoutAdmin.cshtml";
+    //Layout = "~/Views/Shared/Adminlayout.cshtml";
+}
+
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-1">
+            <div class="form-group ">
+                @Html.HiddenFor(model => model.Id, new { @id = "DataId" })
+                <label class="control-label text-right ">Template Name <span class="require">*</span></label>
+                @Html.TextBoxFor(model => model.Templatename, new { @maxlength = "200", @id = "QuesTemplate_name", @placeholder = "Template Name ", @class = "form-control" })
+
+            </div>
+        </div>
+        <div class="col-md-4 offset-md-1">
+            <div class="form-group ">
+                <label class="control-label text-right ">Status <span class="require">*</span></label>
+                @Html.DropDownListFor(model => model.Status,
+                 new List<SelectListItem>
+                 {
+                      new SelectListItem { Text="ACTIVE", Value="True"},
+                     new SelectListItem { Text="INACTIVE", Value="False"},
+                 }
+                 , new { @class = "form-control", @required = "true", @id = "Template_Status" }
+                 )
+
+            </div>
+        </div>
+    </div>
+    <div class="col-md-10 offset-md-1">
+        <center><h2 class="card-title" style="color:darkblue">Create Template</h2></center>
+        <div id="fb-editor"></div>
+    </div>
+    <hr>
+</div>
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>*@
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+    <script src="https://formbuilder.online/assets/js/form-builder.min.js"></script>*@
+
+
+@section scripts{
+    @*<script src="/library/formbuilderjs/jquery.min.js"></script>*@
+    <script src="/library/formbuilderjs/jquery-ui.min.js"></script>
+    <script src="/library/formbuilderjs/form-builder.min.js"></script>
+
+
+    @*@if (!string.IsNullOrEmpty(Model.formJson))
+        
+        {*@
+        <script>
+            var tempId;
+            //jQuery(function ($) {
+            //    $(document.getElementById('fb-editor')).formBuilder();
+            //    document.getElementById('getJSON').addEventListener('click', function () {
+            //        alert(formBuilder.actions.getData('json'));
+            //    });
+            //});
+            jQuery(function ($) {
+
+                var options = {
+                    disableFields: ['autocomplete', 'button', 'file', 'hidden', 'number', 'date'],
+                    controlPosition: 'left',
+                    controlOrder: [
+                        //'autocomplete',
+                        //'button',
+                        'checkbox-group',
+                        'date',
+                        'file',
+                        'header',
+                        //'hidden',
+                        'number',
+                        'paragraph',
+                        'radio-group',
+                        'select',
+                        'text',
+                        'textarea'
+                    ],
+                    onClearAll: function (formData) {
+                        //alert('all fields removed');
+                    },
+                    onSave: function (evt, formData) {
+                        _param = {};
+                        _param.Template_name = $.trim($('#QuesTemplate_name').val());
+                        _param.Status = $.trim($('#Template_Status').val());
+                        if (_param.Template_name == "") {
+                            // toastr.info("please enter title..!");
+                            $.toast({
+                                heading: 'Elogbook',
+                                text: 'Please enter template name..!',
+                                position: 'top-right',
+                                loaderBg: '#ff6849',
+                                icon: 'error',
+                                hideAfter: 3500
+
+                            });
+                            $('#QuesTemplate_name').focus(); return false;
+                        } else if (formData == '[]') {
+                            $.toast({
+                                heading: 'Elogbook',
+                                text: 'Please Drag some element..!',
+                                position: 'top-right',
+                                loaderBg: '#ff6849',
+                                icon: 'error',
+                                hideAfter: 3500
+
+                            });
+                        }
+                        else {
+                            $.ajax({
+                                type: "POST",
+                                url: "/Admin/saveSurveyjson",
+                                dataType: "json",
+                                data: { formJson: formData, Status: _param.Status, Templatename: _param.Template_name },
+                                success: function (msg) {
+                                    if (msg == '1') {
+                                        window.location.href = '/Admin/templateList';
+                                    } else {
+                                        $.toast({
+                                            heading: 'Elogbook',
+                                            text: 'Oops something going wrong..!',
+                                            position: 'top-right',
+                                            loaderBg: '#ff6849',
+                                            icon: 'error',
+                                            hideAfter: 3500
+
+                                        });
+                                    }
+                                }
+                            });
+                        }
+
+                        /*  alert('all fields onSave');*/
+
+                        //toggleEdit();
+                        //$('.render-wrap').formRender({ formData });
+                        //window.sessionStorage.setItem('formData', JSON.stringify(formData));
+                    },
+
+                };
+                var fbEditor = document.getElementById('fb-editor');
+                var formBuilder = $(fbEditor).formBuilder(options);
+                /*  fbEditor.actions.setLang('en-US');*/
+
+                //var formData = [{ "type": "header", "subtype": "h1", "label": "Header", "access": false }, { "type": "paragraph", "subtype": "p", "label": "Paragraph", "access": false }, { "type": "radio-group", "required": false, "label": "Radio Group", "inline": false, "name": "radio-group-1656670278446-0", "access": false, "other": false, "values": [{ "label": "Option 1", "value": "option-1", "selected": false }, { "label": "Option 2", "value": "option-2", "selected": false }, { "label": "Option 3", "value": "option-3", "selected": false }] }]
+
+                //setTimeout(function () { formBuilder.actions.setData(formData); }, 500);
+
+                //var formData = '[{"type":"paragraph","subtype":"p","label":"Paragraph","access":false},{"type":"header","subtype":"h1","label":"Header","access":false},{"type":"select","required":false,"label":"Select","className":"form-control","name":"select-1656667749048-0","access":false,"multiple":false,"values":[{"label":"Option 1","value":"option-1","selected":true},{"label":"Option 2","value":"option-2","selected":false},{"label":"Option 3","value":"option-3","selected":false}]}]';
+                //[{"type":"header","subtype":"h1","label":"Header","access":false},{"type":"paragraph","subtype":"p","label":"Paragraph","access":false},{"type":"select","required":false,"label":"Select","className":"form-control","name":"select-1656670445599-0","access":false,"multiple":false,"values":[{"label":"Option 1","value":"option-1","selected":true},{"label":"Option 2","value":"option-2","selected":false},{"label":"Option 3","value":"option-3","selected":false}]},{"type":"text","required":false,"label":"Text Field","className":"form-control","name":"text-1656670446838-0","access":false,"subtype":"text"}]
+                //document.getElementById('getJSON').addEventListener('load', function () {
+                //    formBuilder.actions.setData(formData);
+                //});
+
+                //setTimeout(function () { formBuilder.actions.setData(formData); }, 500);
+                //document.getElementById('getJSON').addEventListener('click', function () {
+                //    alert(formBuilder.actions.getData('json'));
+                //});
+            })
+
+
+
+        </script>
+    @*}
+    else
+    {*@
+        @*<script>
+            jQuery(function ($) {
+
+                var options = {
+                    disableFields: ['autocomplete', 'button', 'file', 'hidden', 'number', 'date'],
+                    controlPosition: 'left',
+                    controlOrder: [
+                        //'autocomplete',
+                        //'button',
+                        'checkbox-group',
+                        //'date',
+                        //'file',
+                        'header',
+                        //'hidden',
+                        //'number',
+                        'paragraph',
+                        'radio-group',
+                        'select',
+                        'text',
+                        'textarea'
+                    ],
+                    onClearAll: function (formData) {
+                        //alert('all fields removed');
+                    },
+                    onSave: function (evt, formData) {
+                        _param = {};
+                        _param.Template_name = $.trim($('#QuesTemplate_name').val());
+                        _param.Status = $.trim($('#Template_Status').val());
+                        _param.Id = $.trim($('#DataId').val());
+                        if (_param.Template_name == "") {
+                            // toastr.info("please enter title..!");
+                            $.toast({
+                                heading: 'Referal',
+                                text: 'Please enter template name..!',
+                                position: 'top-right',
+                                loaderBg: '#ff6849',
+                                icon: 'error',
+                                hideAfter: 3500
+
+                            });
+                            $('#QuesTemplate_name').focus(); return false;
+                        } else if (formData == '[]') {
+                            $.toast({
+                                heading: 'Elogbook',
+                                text: 'Please Drag some element..!',
+                                position: 'top-right',
+                                loaderBg: '#ff6849',
+                                icon: 'error',
+                                hideAfter: 3500
+
+                            });
+                        }
+                        else {
+                            $.ajax({
+                                type: "POST",
+                                url: "/Admin/saveSurveyjson",
+                                dataType: "json",
+                                data: { formJson: formData, Status: _param.Status, Templatename: _param.Template_name, Id: _param.Id  },
+                                success: function (msg) {
+                                    if (msg == '1') {
+                                        window.location.href = '/Admin/templateList';
+                                    } else {
+                                        $.toast({
+                                            heading: 'Elogbook',
+                                            text: 'Oops something going wrong..!',
+                                            position: 'top-right',
+                                            loaderBg: '#ff6849',
+                                            icon: 'error',
+                                            hideAfter: 3500
+
+                                        });
+                                    }
+                                }
+                            });
+                        }
+                    },
+
+                };
+                var fbEditor = document.getElementById('fb-editor');
+                var formBuilder = $(fbEditor).formBuilder(options);
+                /*  fbEditor.actions.setLang('en-US');*/
+
+                /**/
+                var formData ='@Model.formJson';
+                /**/
+
+                //console.log(JSON.parse(formData.replace(/&quot;/g, '"')));
+               setTimeout(function () { formBuilder.actions.setData(formData.replace(/&quot;/g, '"')); }, 500);
+
+            })
+        </script>*@
+    @*}*@
+
+}
+

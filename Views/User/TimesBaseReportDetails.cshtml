@@ -1,0 +1,372 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "TimesBaseReportDetails";
+    Layout = "~/Views/Shared/Userlayout.cshtml";
+    int c = 1;
+}
+
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        @*<div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-info">
+                            <h4 class="m-b-0 text-white"> Time Base Report Details</h4>
+                        </div>
+                        <div class="card-body">
+
+                            <div class="tab-content">
+                                <div class="table-responsive m-t-40">
+                                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Id</th>
+                                                <th>Timestamp</th>
+                                                <th>Parameter Name1</th>
+                                                <th>Parameter Name2</th>
+                                                <th>Parameter Name3</th>
+                                                <th>Parameter Name4</th>
+                                                <th>Parameter Name5</th>
+                                                <th>Parameter Name6</th>
+                                                <th>Parameter Name7</th>
+                                            </tr>
+
+                                        </thead>
+                                        <tbody>
+
+                                            <tr>
+                                                <td>1</td>
+                                                <td>05-10-2024 9:00</td>
+                                                <td>215</td>
+                                                <td>205</td>
+                                                <td>206</td>
+                                                <td>183</td>
+                                                <td>141</td>
+                                                <td>138</td>
+                                                <td>121</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>05-10-2024 12:00</td>
+                                                <td>187</td>
+                                                <td>112</td>
+                                                <td>200</td>
+                                                <td>135</td>
+                                                <td>123</td>
+                                                <td>178</td>
+                                                <td>117</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>05-10-2024 16:00</td>
+                                                <td>216</td>
+                                                <td>217</td>
+                                                <td>180</td>
+                                                <td>160</td>
+                                                <td>173</td>
+                                                <td>189</td>
+                                                <td>110</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>05-10-2024 20:00</td>
+                                                <td>175</td>
+                                                <td>177</td>
+                                                <td>186</td>
+                                                <td>138</td>
+                                                <td>182</td>
+                                                <td>145</td>
+                                                <td>194</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>05-10-2024 1:00</td>
+                                                <td>198</td>
+                                                <td>146</td>
+                                                <td>132</td>
+                                                <td>193</td>
+                                                <td>181</td>
+                                                <td>186</td>
+                                                <td>140</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6</td>
+                                                <td>05-10-2024 5:00</td>
+                                                <td>216</td>
+                                                <td>196</td>
+                                                <td>119</td>
+                                                <td>130</td>
+                                                <td>173</td>
+                                                <td>219</td>
+                                                <td>165</td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th>Id</th>
+                                                <th>Timestamp</th>
+                                                <th>Parameter Name1</th>
+                                                <th>Parameter Name2</th>
+                                                <th>Parameter Name3</th>
+                                                <th>Parameter Name4</th>
+                                                <th>Parameter Name5</th>
+                                                <th>Parameter Name6</th>
+                                                <th>Parameter Name7</th>
+                                            </tr>
+                                            <tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+        <div class="card-table">
+            <h4 class="my-table-name">Time Base Report Details</h4>
+            <input type="hidden" id="logbookname" name="custId" value="@ViewBag.logbookname">
+            <input type="hidden" id="daterange" name="custId" value="@ViewBag.daterange">
+            <div class="my-table my-table-div">
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Id</th>
+                                <th> Date</th>
+                                <th>Parameter Name</th>
+                                <th>8:00</th>
+                                <th>12:00</th>
+                                <th>16:00</th>
+                                <th>20:00</th>
+                                <th>01:00</th>
+                                <th>05:00</th>
+                            </tr>
+                        </thead>
+                        <tbody class="my-tbody">
+                            @if (ViewBag.TimebaseReportList != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.TimebaseReportList)
+                                {
+                                    <tr id="Category_@i.UId">
+                                        <td>@c</td>
+                                        <td>@i.OnDate</td>
+                                        <td>@i.ParameterName</td>
+                                        <td>@i.Time1</td>
+                                        <td>@i.Time2</td>
+                                        <td>@i.Time3</td>
+                                        <td>@i.Time4</td>
+                                        <td>@i.Time5</td>
+                                        <td>@i.Time6</td>
+
+
+                                    </tr>
+                                    c++;
+                                }
+
+                            }
+
+                        </tbody>
+
+                        <!-- <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th> Date</th>
+                                <th>Parameter Name</th>
+                                <th>9:00</th>
+                                <th>12:00</th>
+                                <th>16:00</th>
+                                <th>20:00</th>
+                                <th>01:00</th>
+                                <th>05:00</th>
+                            </tr>
+                        </tfoot> -->
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="card my-card">
+            <div class="card-body">
+                <div class="form-h5"><h5>Time Base Graph Report Details</h5></div>
+
+                <div>
+                    @*<div id="chartContainer" style="height: 370px; width: 100%;"></div>*@
+                    <canvas id="myChart" width="600" height="400"></canvas>
+                </div>
+                @*<div id="chartContainer" style="height: 370px; width: 100%;"></div>*@
+            </div>
+        </div> -->
+    </div>
+</div>
+
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+@*<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">*@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/2.3.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.1/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+
+@*<script>
+
+        $('#example23').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+
+            ],
+            ordering: false
+        });
+    </script>*@
+<script>
+
+
+            var ctx = document.getElementById('myChart').getContext('2d');
+
+
+
+
+            var myChart = new Chart(ctx, {
+
+
+                type: 'line',
+
+                data: {
+
+                    /*labels: ['9 AM', '12 PM'],*/  // X-axis labels
+
+                   // labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18','19','20','21','22','23'],
+                    labels: ['8', '12', '16', '20', '1', '5'],
+                    datasets:@Html.Raw(ViewBag.DataPoints),
+
+
+
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (tooltipItem) {
+                                    return tooltipItem.dataset.label + ': ' + tooltipItem.raw;
+                                }
+                            }
+                        }
+                    }
+                }
+
+            })
+
+
+
+
+</script>
+<script>
+
+        let Heading = "MEIL ANPARA ENERGY LTD. ";
+        let logbookName = $("#logbookname").val();
+        let unitName = $("#daterange").val();
+
+        $('#example23').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                {
+                    extend: 'excelHtml5',
+                    text: 'Export Excel',
+                    title: Heading,
+                    messageTop: logbookName + ' - ' + unitName,
+                    exportOptions: {
+                        modifier: {
+                            page: 'all', // Export all rows of data
+                        }
+                    },
+                    customize: function (xlsx) {
+                        var sheet = xlsx.xl.worksheets.sheet1;
+
+                        // Add custom content at the top of the Excel file
+                        $(sheet).find('row:first')
+                            .before(
+                                '<row><c t="inlineStr" r="A1"><is><t>' + Heading + '</t></is></c></row>' +
+                                '<row><c t="inlineStr" r="A2"><is><t>' + logbookName + '</t></is></c></row>' +
+                                /* '<row><c t="inlineStr" r="A3"><is><t>' + unitName + '</t></is></c></row>' +*/
+                                '<row><c t="inlineStr" r="A4"><is><t>Report Date on: ' + unitName + '</t></is></c></row>'
+                            );
+                    }
+                }
+                ,
+                {
+                    extend: 'pdfHtml5',
+                    text: 'Export PDF',
+                    title: Heading,
+                    messageTop: logbookName + ' - ' + unitName,
+                    customize: function (doc) {
+                        //doc.content.splice(0, 0, {
+                        //    text: Heading ,
+                        //    fontSize: 16,
+                        //    alignment: 'center',
+                        //    margin: [0, 0, 0, 12]
+                        //});
+                        doc.content.splice(1, 0, {
+                            text: 'Report Date on: ' + unitName,
+                            fontSize: 10,
+                            alignment: 'center',
+                            margin: [0, 0, 0, 12]
+                        });
+                    }
+                },
+                {
+                    extend: 'csvHtml5',
+                    text: 'Export CSV',
+                    title: Heading,
+                    messageTop: logbookName,
+
+                    customize: function (csv) {
+
+                        let customHeader = Heading + '\n' + logbookName + '\nGenerated on: ' + unitName + '\n\n';
+
+
+                        return customHeader + csv;
+                    }
+                }
+
+            ]
+        });
+
+</script>
+
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+

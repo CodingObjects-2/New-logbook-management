@@ -1,0 +1,1107 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "CreateLogbook";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    int c = 1;
+}
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        @if (TempData["MSG"] != null)
+        {
+            <input type="hidden" value="@TempData["MSG"]" id="subscribemsg" />
+        }
+        else
+        {
+            <input type="hidden" value="" id="subscribemsg" />
+        }
+
+        <div class="card my-card">
+            <div class="card-body">
+                <div class="form-h5"><h5>Add/Edit Logbook</h5></div>
+
+                @using (Html.BeginForm("CreateLogbook", "Admin", FormMethod.Post, new { @class = "form-horizontal", @enctype = "multipart/form-data" }))
+                {
+
+                    <div class="row my-row">
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Select Department<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.Department_Id, ViewBag.Deparment as MultiSelectList, "-- Select Department --", new { @class = "form-control", @required = "true" })
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Logbook<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.Log_Id, ViewBag.Loglist as MultiSelectList, "-- Select Logbook --", new { @class = "form-control", @required = "true" })
+                                @Html.HiddenFor(model => model.Logbook_Id)
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Unit<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.UId, ViewBag.Unit as MultiSelectList, "-- Select Unit --", new { @class = "form-control", @required = "true" })
+                                @Html.HiddenFor(model => model.id)
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group " id="subcat">
+                                <label class="control-label text-right ">Area<span class="require" style="color:red">*</span></label>
+                                @*<optgroup label="select all">*@
+                                @*@Html.DropDownListFor(model => model.AId, ViewBag.AreaList as MultiSelectList, "-- Select Area --", new { @class = "form-control multiselect", @required = "true", @multiple = "multiple", @id = "AId", @style = "height: 150px !important;" })*@
+                                @Html.DropDownListFor(model => model.AId, ViewBag.AreaList as MultiSelectList, "-- Select Area --", new
+                                {
+                                    @class = "form-control multiselect",
+                                    @required = "true",
+                                    @multiple = "multiple",
+                                    @id = "AId"@*, @style = "height: 150px !important;"*@})
+                                @*</optgroup>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row my-row my-radio-row">
+                        <div class="col-md-4 col-lg-3 my-col">
+                            <div class="my-form-group">
+                                <input type="radio" id="radio1" name="fav_language" value="radio1">
+                                <label for="radio1">Equipment</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-3 my-col">
+                            <div class="my-form-group">
+                                <input type="radio" id="radio2" name="fav_language" value="radio2">
+                                <label for="radio2">System</label><br>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-3 my-col">
+                            <div class="my-form-group">
+                                <input type="radio" id="radio3" name="fav_language" value="radio3">
+                                <label for="radio3">Both</label><br>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="my-table my-table-div my-table-area">
+                        <div class="table-responsive" style="overflow-y: hidden;">
+                            <table id="tblCustomers" class="table" cellpadding="0" cellspacing="0">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th class="tablelistclass">Equipment</th>
+                                        <th class="tablelistclass" style="padding:0 40px!important;">Parameter</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <td>
+                                            <div id="equipcat">
+                                                <label class="control-label text-right ">Equipment<span class="require" style="color:red">*</span></label>
+                                                @Html.DropDownListFor(model => model.EId, ViewBag.EquList as MultiSelectList, "-- Select Equipment --", new
+                                           {
+                                               @class = "form-control multiselect12"
+                                           })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div id="parameters">
+                                                <label class="control-label text-right ">Parameter<span class="require" style="color:red">*</span></label>
+
+                                                @Html.DropDownListFor(model => model.Parameter, ViewBag.ParameterList as MultiSelectList, "-- Select Parameter88 --", new { @class = "form-control multiselect", @multiple = "multiple" })
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div id="pbutton">
+                                                <input type="button" id="btnAdd" value="Add" style="position: inherit; " />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                                <tbody class="my-tbody">
+                                    <tr></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="my-table my-table-div my-table-area">
+                        <div class="table-responsive" style="overflow-y: hidden;">
+                            <table id="tblCustomers2" class="table" cellpadding="0" cellspacing="0">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th class="tablelistclass">System</th>
+                                        <th class="tablelistclass" style="padding:0 40px!important;">Parameter</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <td>
+                                            <div id="syscat">
+                                                <label class="control-label text-right ">System<span class="require" style="color:red">*</span></label>
+                                                @Html.DropDownListFor(model => model.Sys_Id, ViewBag.SystemList as MultiSelectList, "-- Select System --", new { @class = "form-control" })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div id="system">
+                                                <label class="control-label text-right ">Parameter<span class="require" style="color:red">*</span></label>
+
+                                                @Html.DropDownListFor(model => model.Sys_Name, ViewBag.ParametersystemList as MultiSelectList, "-- Select Parameter --", new { @class = "form-control chosen-select", @id = "Sys_Name", @multiple = "multiple", @style = "height: 150px !important;" })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div id="pbutton2">
+                                                <input type="button" id="btnAdd2" value="Add" style="position: inherit; " />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                                <tbody class="my-tbody">
+                                    <tr></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row my-row">
+                        <div class="col-md-12 my-col" id="equipcat">
+                            <div class="form-group my-form-group">
+                                <label class="control-label text-right ">Select Equipment Running status<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.EIdshow, ViewBag.EquList as MultiSelectList, "-- Select Equipment --", new { @class = "form-control js-select2 js-example-basic-multiple", @multiple = "multiple", @id = "EIdshow", @style = "width: 100%;" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-success" id="btnSaveData">Submit</button>
+                    </div>
+
+                }
+            </div>
+        </div>
+
+        <div class="card-table">
+            <h4 class="my-table-name">Logbook List</h4>
+            <div class="my-table my-table-div">
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Id</th>
+                                <th>Logbook Name</th>
+                                <th>Unit Name</th>
+                                @*<th>Area Name</th>*@
+                                <th>View</th>
+                                <th>Add</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody class="my-tbody">
+                            @if (ViewBag.LogbookList != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.LogbookList)
+                                {
+                                    <tr id="product_@i.Logbook_Id">
+                                        <td>@c</td>
+                                        <td>@i.Log_Id</td>
+                                        <td>@i.UId</td>
+                                        @*<td>@i.AId</td>*@
+                                        <td>
+                                            <a href="/Admin/TimeBaseView?Uid=@i.UnitName&Logbook_Id=@i.Logbook_Id" target="_blank">
+                                                <i class="fa fa-eye" font-size:48px;color:red></i>&nbsp;
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="/Admin/LogbookDetails?Aid=@i.AId&Logbook_Id=@i.Logbook_Id" target="_blank">
+                                                <i class="fa fa-eye" font-size:48px;color:red></i>&nbsp;
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a style="padding-left:10px;" onclick="DeleteLogbook(@i.Logbook_Id)" href="javascript:void(0)" data-toggle="tooltip" data-original-title="Remove"> <i class="fa fa-close text-danger"></i> </a>
+
+                                        </td>
+                                    </tr>
+                                    c++;
+                                }
+
+                            }
+
+                        </tbody>
+                        <!-- <tfoot>
+                             <tr>
+                                 <th>Id</th>
+                                 <th>Logbook Name</th>
+                                 <th>Unit Name</th>
+                                 @*<th>Area Name</th>*@
+                                 <th>View</th>
+                                 <th>Add</th>
+
+                                 <th>Delete</th>
+                             </tr>
+                         </tfoot> -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.slimscroll.js"></script>
+<script src="/assets/js/sidebarmenu.js"></script>
+<script src="/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+@*<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>*@
+
+
+
+
+@*<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>*@
+
+
+<script>
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+
+        ],
+        ordering: false
+    });
+</script>
+
+<script>
+    var s = $('#AId').val();
+    $('#UId').change(function () {
+
+        var a = $(this).val();
+        $.getJSON('/Admin/FetchArea/' + a, function (data) {
+            var mkeopt = "";
+            if (data != null) {
+                $("#AId").prop("disabled", false);
+
+
+                if (data.length > 0) {
+                    /* mkeopt = '<option value="">"selectAll"</option>';*/
+                    /* mkeopt = '<option value="">--Select Area--</option>';*/
+                    // mkeopt = '<optgroup label="select all">';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    mkeopt += '<option value="' + result.AId + '"> ' + result.Name + ' </option>';
+                })
+                //mkeopt+= '</optgroup>';
+                $('#AId').html(mkeopt);
+                $("#EId").html('<option value="">--Select Equipment--</option>');
+                $("#EId").prop("disabled", true);
+            }
+        });
+    });
+</script>
+
+
+@*<script>
+        var s = $('#AId').val();
+        $('#AId').change(function () {
+
+            var a = $(this).val();
+            $.getJSON('/Admin/FetchEquipment/' + a, function (data) {
+
+                var mkeopt = "";
+                if (data != null) {
+                    $("#EId").prop("disabled", false);
+                    if (data.length > 0) {
+
+                    }
+                    else {
+                        mkeopt = '<option value="">--No Record Found--</option>';
+                    }
+                    $.each(data, function (index, result) {
+                        mkeopt += '<option value="' + result.AId + '"> ' + result.Name + ' </option>';
+                    })
+                    $('#EId').html(mkeopt);
+                    $('#EIdshow').html(mkeopt);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        var s = $('#AId').val();
+        $('#AId').change(function () {
+
+            var a = $(this).val();
+            $.getJSON('/Admin/FetchSystem/' + a, function (data) {
+
+                var mkeopt = "";
+                if (data != null) {
+                    $("#Sys_Id").prop("disabled", false);
+                    if (data.length > 0) {
+                        mkeopt = '<option value="">--Select System--</option>';
+                    }
+                    else {
+                        mkeopt = '<option value="">--No Record Found--</option>';
+                    }
+                    $.each(data, function (index, result) {
+                        mkeopt += '<option value="' + result.Sys_Id + '"> ' + result.Sys_Name + ' </option>';
+                    })
+                    $('#Sys_Id').html(mkeopt);
+                }
+            });
+        });
+    </script>*@
+
+<script>
+
+    $('#EId').change(function () {
+
+        var ek = $('#EId').val();
+        var a = $(this).val();
+        $.getJSON('/Admin/FetchParameter/' + a, function (data) {
+
+            var mkeopt = "";
+            if (data != null) {
+                $("#Parameter").prop("disabled", false);
+                if (data.length > 0) {
+
+                    // mkeopt = '<option value="">--Select Parameter--</option>';
+                }
+                else {
+                    /* mkeopt = '<select multiple placeholder="Choose skills" data-allow-clear="1">';*/
+                    mkeopt = '<optionvalue="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+
+                    mkeopt += '<option  value="' + result.id + '"> ' + result.Name + ' </option>';
+
+                })
+
+
+                $('#Parameter').html(mkeopt);
+
+                // $('#Parameter').chosen(mkeopt);
+            }
+        });
+    });
+</script>
+
+<script>
+    var e = $('#Sys_Id').val();
+    $('#Sys_Id').change(function () {
+
+        var a = $(this).val();
+        $.getJSON('/Admin/FetchSystemParameter/' + a, function (data) {
+
+            var mkeopt = "";
+            if (data != null) {
+                $("#Sys_Name").prop("disabled", false);
+                if (data.length > 0) {
+                    // mkeopt = '<option value="">--Select Parameter--</option>';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    mkeopt += '<option value="' + result.id + '"> ' + result.Name + ' </option>';
+                })
+                $('#Sys_Name').html(mkeopt);
+            }
+        });
+    });
+</script>
+
+
+<script>
+    $(document).ready(function () {
+
+
+        var msg = $('#subscribemsg').val();
+        if (msg != "") {
+
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: msg,
+                showConfirmButton: false,
+                timer: 3000
+            })
+        }
+
+    });
+</script>
+
+<script>
+    function DeleteLogbook(id) {
+
+        Swal.fire({
+            title: 'Are you sure?',
+
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.getJSON('/Admin/DeleteLogbook/' + id, function (data) {
+                    if (data != '') {
+                        $('#product_' + id).remove();
+                        Swal.fire(
+                            'Deleted!',
+                            'Logbook Delete Successfully.',
+                            'success'
+                        )
+
+                    }
+                });
+
+            }
+            else {
+
+            }
+        })
+    }
+</script>
+
+<script>
+    var e = $('#Department_Id').val();
+    $('#Department_Id').change(function () {
+
+        var a = $(this).val();
+        $.getJSON('/Admin/Fetchlogbooknew/' + a, function (data) {
+
+            var mkeopt = "";
+            if (data != null) {
+                $("#Log_Id").prop("disabled", false);
+                if (data.length > 0) {
+                    // mkeopt = '<option value="">--Select Parameter--</option>';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    mkeopt += '<option value="' + result.Logbook_Id + '"> ' + result.Logbook_Name + ' </option>';
+                })
+                $('#Log_Id').html(mkeopt);
+            }
+        });
+    });
+</script>
+
+<script>
+    var c = $('#UId').val();
+    var s = $('#AId').val();
+    var e = $('#EId').val();
+    var f = $('#Sys_Id').val();
+    var g = $('#Log_Id').val();
+    $(document).ready(function () {
+
+
+        if (c == null || c == "") {
+            $("#AId").prop("disabled", true);
+        }
+        else {
+            $("#AId").prop("disabled", false);
+        }
+        if (s == null || s == "") {
+            $("#EId").prop("disabled", true);
+            $("#Sys_Id").prop("disabled", true);
+        }
+        else {
+            $("#EId").prop("disabled", false);
+            $("#Sys_Id").prop("disabled", false);
+        }
+        if (e == null || e == "") {
+            $("#Parameter").prop("disabled", true);
+            /*  $('#Parameter option').prop('disabled', true);*/
+
+        }
+        else {
+            $("#Parameter").prop("disabled", false);
+
+
+        }
+        if (f == null || f == "") {
+            $("#Sys_Name").prop("disabled", true);
+
+        }
+        else {
+            $("#Sys_Name").prop("disabled", false);
+
+        }
+        if (g == null || g == "") {
+            $("#Log_Id").prop("disabled", true);
+
+        }
+        else {
+            $("#Log_Id").prop("disabled", false);
+
+        }
+        //$("#equipcat").hide();
+        //$("#syscat").hide();
+        //$("#parameters").hide();
+        //$("#system").hide();
+        //$("#pbutton").hide();
+        //$("#pbutton2").hide();
+        $("#tblCustomers").hide();
+        $("#tblCustomers2").hide();
+
+    });
+</script>
+
+
+<script>
+    $("#radio1").click(function () {
+
+        //$("#equipcat").show();
+        //$("#parameters").show();
+        //$("#pbutton").show();
+        $("#tblCustomers").show();
+        $("#tblCustomers2").hide();
+        //$("#syscat").hide();
+        //$("#system").hide();
+        //$("#pbutton2").hide();
+
+    })
+    $("#radio2").click(function () {
+
+        //$("#equipcat").hide();
+        //$("#parameters").hide();
+        //$("#pbutton").hide();
+        //$("#syscat").show();
+        //$("#system").show();
+        //$("#pbutton2").show();
+        $("#tblCustomers").hide();
+        $("#tblCustomers2").show();
+    })
+    $("#radio3").click(function () {
+
+        //$("#equipcat").hide();
+        //$("#parameters").hide();
+        //$("#pbutton").hide();
+        //$("#syscat").show();
+        //$("#system").show();
+        //$("#pbutton2").show();
+        $("#tblCustomers").show();
+        $("#tblCustomers2").show();
+    })
+</script>
+
+
+
+
+
+<script type="text/javascript">
+    $("body").on("click", "#btnAdd", function () {
+
+
+        var txtName2 = $('#EId :selected').text();
+        //var parameter = $('#Parameter option:selected').val();
+        var parameter = $('#Parameter').val().toString()
+
+        var ActivityDetailsId = $("#Parameter option:selected").map(function () {
+            return $(this).text();
+        }).get().join(',');
+
+        var tBody = $("#tblCustomers > TBODY")[0];
+        var row = tBody.insertRow(-1);
+        var cell = $(row.insertCell(-1));
+        //var kty = row.rowIndex;
+        cell.html(txtName2);
+
+        cell = $(row.insertCell(-1));
+        cell.html(ActivityDetailsId);
+        cell = $(row.insertCell(-1));
+        cell.html(parameter).hide();
+        cell = $(row.insertCell(-1));
+        var btnRemove = $("<input />");
+        btnRemove.attr("type", "button");
+        btnRemove.attr("onclick", "Remove(this);");
+        btnRemove.val("Remove");
+        cell.append(btnRemove);
+        // txtName.val("");
+        // ActivityDetailsId.val("");
+
+    });
+
+    function Remove(button) {
+        var row = $(button).closest("TR");
+        var name = $("TD", row).eq(0).html();
+        if (confirm("Do you want to delete: " + name)) {
+            var table = $("#tblCustomers")[0];
+            table.deleteRow(row[0].rowIndex);
+        }
+    };
+
+
+</script>
+
+
+<script type="text/javascript">
+    $("body").on("click", "#btnAdd2", function () {
+
+
+        var txtName2 = $('#Sys_Id :selected').text();
+        // var txtName2 = $('#Sys_Id :selected').text();
+        var parameter = $('#Sys_Name').val().toString()
+        var ActivityDetailsId = $("#Sys_Name option:selected").map(function () {
+            return $(this).text();
+        }).get().join(',');
+
+        var tBody = $("#tblCustomers2 > TBODY")[0];
+        var row = tBody.insertRow(-1);
+        var cell = $(row.insertCell(-1));
+        //var kty = row.rowIndex;
+        cell.html(txtName2);
+
+        cell = $(row.insertCell(-1));
+        cell.html(ActivityDetailsId);
+        cell = $(row.insertCell(-1));
+        cell.html(parameter).hide();
+        cell = $(row.insertCell(-1));
+        var btnRemove = $("<input />");
+        btnRemove.attr("type", "button");
+        btnRemove.attr("onclick", "Remove1(this);");
+        btnRemove.val("Remove");
+        cell.append(btnRemove);
+        //txtName.val("");
+        // ActivityDetailsId.val("");
+
+    });
+
+    function Remove1(button) {
+        var row = $(button).closest("TR");
+        var name = $("TD", row).eq(0).html();
+        if (confirm("Do you want to delete: " + name)) {
+            var table = $("#tblCustomers2")[0];
+            table.deleteRow(row[0].rowIndex);
+        }
+    };
+
+
+</script>
+
+
+<script>
+    $("#btnSaveData").click(function () {
+        SaveRecords89();
+    })
+    function SaveRecords89() {
+
+        var logbook_Id = $("#Log_Id").val();
+        var UId = $("#UId").val();
+        var Department_Id = $("#Department_Id").val();
+        //var V = $('select#dropDownId option:selected').val();
+        var AId = $("#AId option:selected").map(function () {
+            return $(this).val();
+        }).get().join(',');
+        var EIdshow = $("#EIdshow option:selected").map(function () {
+            return $(this).val();
+        }).get().join(',');
+        //var AId = $("#AId").val();
+        var TimesActivity1 = new Array();
+        var TimesActivity2 = new Array();
+        var TimesActivity3 = EIdshow;
+
+        $("#tblCustomers").find("tr:gt(2)").each(function () {
+
+
+            var Parameter = $(this).find("td:eq(2)").text();
+
+            var Recors = {};
+
+
+            Recors.Parameter = Parameter;
+            Recors.Logbook_Id = logbook_Id;
+            Recors.UId = UId;
+            Recors.Department_Id = Department_Id;
+
+
+            Recors.AId = AId;
+
+            TimesActivity1.push(Recors);
+
+
+        });
+        $("#tblCustomers2").find("tr:gt(2)").each(function () {
+
+
+            var Parameter = $(this).find("td:eq(2)").text();
+
+            var Recors = {};
+
+
+            Recors.Parameter = Parameter;
+            Recors.Logbook_Id = logbook_Id;
+            Recors.UId = UId;
+
+
+            Recors.AId = AId;
+
+            TimesActivity2.push(Recors);
+
+
+        });
+        var ActivityEvent = new Array();
+        var EventActivity = {};
+        EventActivity.EIdshow = TimesActivity3;
+        ActivityEvent.push(EventActivity);
+        $.ajax({
+            /* async: true,*/
+            type: 'POST',
+            dataType: 'JSON',
+            contentType: 'application/json; charset=utf=8',
+            url: '/Admin/SaveLogbooks',
+            data: JSON.stringify({
+                TimesActivity1: TimesActivity1,
+                TimesActivity2: TimesActivity2,
+                TimesActivity3: ActivityEvent
+            }),
+            // data: { 'TimesActivity11': JSON.stringify(TimesActivity1), 'TimesActivity22': JSON.stringify(TimesActivity2) },
+            //data: JSON.stringify(TimesActivity1,TimesActivity2),
+            //data: JSON.stringify(TimesActivity1),
+
+            success: function (data) {
+                swal.fire({
+                    title: data,
+                    text: "",
+                    type: "warning",
+
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "OK",
+
+                })
+                    .then(function () {
+
+
+                        location.reload();
+
+                    })
+                //$("#parameter").val("");
+                //$("#value").val("");
+                // alert("data save");
+
+            },
+            error: function () {
+                // alert("No records found");
+            }
+        })
+    }
+</script>
+
+@*-----select2 implement-----*@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+@*<link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>*@
+<script>
+    function RunSelect2() {
+        $('#EIdshow').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#EIdshow').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+
+<style>
+    .select2-selection--multiple {
+        overflow: hidden !important;
+        height: auto !important;
+    }
+
+    .select2-selection__clear {
+        display: none !important;
+    }
+</style>
+
+<script>
+    function RunSelect2() {
+        $('#EId').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#EId').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+
+<script>
+    function RunSelect2() {
+        $('#Parameter').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Parameter').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+
+<script>
+    function RunSelect2() {
+        $('#Sys_Id').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Sys_Id').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+<script>
+    function RunSelect2() {
+        $('#Sys_Name').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Sys_Name').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+
+<script>
+    $(document.body).on("change", "#EId", function () {
+        var ek = $('#EId').val();
+        var a = $(this).val();
+        $.getJSON('/Admin/FetchParameter/' + a, function (data) {
+
+            var mkeopt = "";
+            if (data != null) {
+                $("#Parameter").prop("disabled", false);
+                if (data.length > 0) {
+
+                    // mkeopt = '<option value="">--Select Parameter--</option>';
+                }
+                else {
+                    /* mkeopt = '<select multiple placeholder="Choose skills" data-allow-clear="1">';*/
+                    mkeopt = '<optionvalue="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+
+                    mkeopt += '<option  value="' + result.id + '"> ' + result.Name + ' </option>';
+
+                })
+
+
+                $('#Parameter').html(mkeopt);
+
+                // $('#Parameter').chosen(mkeopt);
+            }
+        });
+    });
+</script>
+
+
+<script>
+    $(document.body).on("change", "#Sys_Id", function () {
+        var a = $(this).val();
+        $.getJSON('/Admin/FetchSystemParameter/' + a, function (data) {
+
+            var mkeopt = "";
+            if (data != null) {
+                $("#Sys_Name").prop("disabled", false);
+                if (data.length > 0) {
+                    // mkeopt = '<option value="">--Select Parameter--</option>';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    mkeopt += '<option value="' + result.id + '"> ' + result.Name + ' </option>';
+                })
+                $('#Sys_Name').html(mkeopt);
+            }
+        });
+    });
+</script>
+
+
+
+<script>
+    function RunSelect2() {
+        $('#AId').select2({
+            allowClear: true,
+            closeOnSelect: false,
+        }).on('select2:open', function () {
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAllClickHandler);
+            }, 0);
+        });
+
+        // Add onchange event to detect value changes
+        $('#AId').on('change', function () {
+            debugger
+            
+            var a = $(this).val();
+            $.getJSON('/Admin/FetchEquipment/' + a, function (data) {
+
+                var mkeopt = "";
+                if (data != null) {
+                    $("#EId").prop("disabled", false);
+                    if (data.length > 0) {
+
+                    }
+                    else {
+                        mkeopt = '<option value="">--No Record Found--</option>';
+                    }
+                    $.each(data, function (index, result) {
+                        mkeopt += '<option value="' + result.AId + '"> ' + result.Name + ' </option>';
+                    })
+                    $('#EId').html(mkeopt);
+                    $('#EIdshow').html(mkeopt);
+                }
+            });
+        });
+        $('#AId').on('change', function () {
+            debugger
+
+            var a = $(this).val();
+            $.getJSON('/Admin/FetchSystem/' + a, function (data) {
+
+                var mkeopt = "";
+                if (data != null) {
+                    $("#Sys_Id").prop("disabled", false);
+                    if (data.length > 0) {
+                        mkeopt = '<option value="">--Select System--</option>';
+                    }
+                    else {
+                        mkeopt = '<option value="">--No Record Found--</option>';
+                    }
+                    $.each(data, function (index, result) {
+                        mkeopt += '<option value="' + result.Sys_Id + '"> ' + result.Sys_Name + ' </option>';
+                    })
+                    $('#Sys_Id').html(mkeopt);
+                }
+            });
+        });
+    }
+
+    // Function to handle Select2 selection changes
+    function myCustomFunction(selectedValues) {
+        alert("Selected Areas: " + selectedValues);
+    }
+
+    // Function to select all options on clicking the group
+    var selectAllClickHandler = function () {
+        $(".select2-results__option .select2-results__group").unbind("click", selectAllClickHandler);
+        $('#AId').select2('destroy').find('option').prop('selected', true).end();
+        RunSelect2();
+    };
+
+    // Initialize Select2
+    RunSelect2();
+
+
+</script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+
+
+
+
+

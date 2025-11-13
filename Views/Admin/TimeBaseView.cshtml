@@ -1,0 +1,231 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "TimeBaseView";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    
+}
+
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        <div class="page-heading-area log-page-heading-area">
+            <div class="page-heading">
+
+                <div class="page-heading-area">
+                    <div class="page-heading">
+                        <h5 class="my-table-name" style="margin-bottom: 0 !important;">Set Log Book Table</h5>
+                    </div>
+                   
+                    
+                </div>
+               
+                    <div class="my-table">
+                        <div class="table-top">
+                            <div class="row no-gutters">
+                                <div class="col-4 col-md-2 col-lg-2">
+                                    <div class="table-tab table-tab-logo">
+                                        <img src="../assets/images/table-logo.png" alt="table-logo" class="table-logo">
+                                    </div>
+                                </div>
+                                <div class="col-8 col-md-3 col-lg-4">
+                                    <div class="table-tab table-tab-name">
+                                        <h4>MEIL ANPARA ENERGY LTD. @*<br>(A MEIL Group Company)*@</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 col-lg-3">
+                                    <div class="table-tab">
+                                        @*<h5>AHP EQUIPMENTS RUNNING HOURS (DAILY LOG SHEET)</h5>*@
+                                        @if (ViewBag.LogbookName != null)
+                                        {
+                                            <h5>@ViewBag.LogbookName</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5>AHP EQUIPMENTS RUNNING HOURS (DAILY LOG SHEET)</h5>
+                                        }
+                                        @*<p class="approved-p"> <span>approved by</span> <small>:</small> <span>Person name</span> </p>*@
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-lg-3">
+                                    <div class="table-tab">
+                                        @if (ViewBag.Logbookcode != null)
+                                        {
+                                            <p> <span>Log Id</span>    <small>:</small>  <span>@ViewBag.Logbookcode</span> </p>
+                                        }
+                                        else
+                                        {
+                                            <p> <span>Log Id</span>    <small>:</small>  <span></span> </p>
+                                        }
+                                        @*<p> <span>Rev. No.</span>    <small>:</small>  <span>03</span> </p>
+                                        <p> <span>Rev. Date</span>   <small>:</small>  <span>13-06-2024 </span> </p>*@
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead class="thead-dark">
+                                        <tr class="my-thead-tr">
+                                            <th rowspan="1" class="time-row">
+                                                Shift :<span>
+                                                    @if (ViewBag.Shiftname != null)
+                                                    {
+                                                        @ViewBag.Shiftname
+                                                    }
+                                                </span>
+                                            </th>
+                                            @*<th rowspan="1" class="time-row">Date :<span>@ViewBag.approved.OnDate</span></th>*@
+                                            <th rowspan="1" class="time-row">
+                                                Unit :<span>
+                                                    @if (ViewBag.Unitname != null)
+                                                    {
+                                                        @ViewBag.Unitname
+                                                    }
+                                                </span>
+                                            </th>
+
+
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table my-table-fix" id="example23">
+                                <thead class="thead-dark">
+                                    <tr class="my-thead-tr">
+                                        <th rowspan="2" colspan="1" class="fix-mytd s-no">S.No.</th>
+                                        <th rowspan="2" colspan="1" class="fix-mytd my-description table-left">Parameters</th>
+
+
+                                        <th rowspan="2" class="fix-mytd time-row">UOM</th>
+                                        <th rowspan="1" class="fix-mytd time-row"hidden>MIN</th>
+                                        <th rowspan="1" class="fix-mytd time-row">DESIGN</th>
+                                        <th rowspan="1" class="time-row" hidden>Uid</th>
+                                        <th rowspan="1" class="time-row" hidden>LogbookID</th>
+                                        @*<th rowspan="1" class="time-row" hidden>Shift ID</th>*@
+                                        <th rowspan="1" class="time-row" hidden>Parameter Name ID</th>
+                                        @*<th rowspan="1" class="time-row" hidden>OnDate</th>*@
+                                        @if (ViewBag.shifttimelist != null)
+                                        {
+                                            foreach (Elogbook.Models.Master item in ViewBag.shifttimelist)
+                                            {
+                                                <th rowspan="1" class="time-row">@item.TimeValue</th>
+
+                                            }
+                                        }
+
+                                    </tr>
+                                </thead>
+                                <tbody class="my-tbody" id="logbookfirst">
+                                    @if (ViewBag.Firstlist != null)
+                                    {
+                                        int c = 1;
+                                        foreach (Elogbook.Models.Master item in ViewBag.Firstlist)
+                                        {
+                                            <tr>
+
+                                                <td class="fix-mytd" value="@c"><h6>@c</h6></td>
+
+                                                <td class="fix-mytd my-description table-left" value="@item.Parameter"><h6>@item.ParameterName</h6></td>
+                                                <td class="fix-mytd" value="@item.Uom_Id"><h6>@item.UomName</h6></td>
+                                                <td  class="fix-mytd"id="lowervalue_@c" hidden><h6>@item.LowerValue</h6></td>
+                                                <td class="fix-mytd" id="uppervalue_@c" value="@item.UpperValue"><h6>@item.UpperValue</h6></td>
+                                                <td hidden><h6>@item.UId</h6></td>
+                                                <td hidden><h6>@item.Logbook_Id</h6></td>
+                                                @*@if (ViewBag.Shiftid != null)
+                                                {
+                                                    <td hidden><h6>@ViewBag.Shiftid</h6></td>
+                                                }*@
+                                                <td hidden><h6>@item.ParameterName</h6></td>
+                                                @*<td hidden><h6>@ViewBag.approved.OnDate</h6></td>*@
+                                                @if (ViewBag.shifttimelist != null)
+                                                {
+                                                    int d = 1;
+                                                    foreach (Elogbook.Models.Master item4 in ViewBag.shifttimelist)
+                                                    {
+
+                                                        <td><input class="form-text" type="text" id="fname_@d@c" name="fname" style="text-align:center"readonly ></td>
+
+                                                        d++;
+                                                    }
+                                                }
+
+
+                                            </tr>
+                                            c++;
+                                        }
+                                    }
+
+                                </tbody>
+                            </table>
+                            <div class="navigation">
+                              
+                            </div>
+                        </div>
+                    </div>
+               
+            </div>
+        </div>
+
+    </div>
+
+
+
+    
+</div>
+<script src="~/assets/plugins/jquery/jquery.min.js"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var day = ("0" + today.getDate()).slice(-2);
+        var month = ("0" + (today.getMonth() + 1)).slice(-2);
+        var todayDate = today.getFullYear() + "-" + month + "-" + day;
+        document.getElementById("actualdate").value = todayDate;
+    });
+</script>
+
+
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+    .error {
+        border: 2px solid red;
+    }
+
+    .form-control9 {
+        /* padding: 7px; */
+        /* border: 1px solid #ddd; */
+        background-color: #e8f2f3;
+        border-radius: 5px;
+        width: 350px !important;
+    }
+</style>
+
+<style>
+    .table-responsive {
+        max-height: 400px; /* Adjust the height as needed */
+        overflow-y: auto;
+    }
+
+    .my-thead-tr {
+        position: sticky;
+        top: 0;
+        background-color: #31a636 !important;
+        z-index: 9;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .my-tbody {
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+</style>
+

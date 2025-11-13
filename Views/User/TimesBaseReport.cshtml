@@ -1,0 +1,396 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "TimesBaseReport";
+    Layout = "~/Views/Shared/Userlayout.cshtml";
+    int c = 1;
+}
+
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        @if (TempData["MSG"] != null)
+        {
+            <input type="hidden" value="@TempData["MSG"]" id="subscribemsg" />
+        }
+        else
+        {
+            <input type="hidden" value="" id="subscribemsg" />
+        }
+
+        <div class="card my-card">
+            <div class="card-body">
+                <div class="form-h5"><h5>Report Search</h5></div>
+
+                @using (Html.BeginForm("TimesBaseReportDetails", "User", FormMethod.Post, new { @class = "form-horizontal", @enctype = "multipart/form-data" }))
+                {
+                    @*<div class="row">
+
+                            <div class="col-md-6" style="padding:20px;">
+                                <input type="radio" id="radio1" name="fav_language" value="radio1">
+                                <label for="radio1" style="padding:10px 0 0 30px;">Logbookwise</label>
+
+                            </div>
+                            <div class="col-md-6" style="padding:20px;">
+                                <input type="radio" id="radio2" name="fav_language" value="radio2">
+                                <label for="radio2" style="padding:10px 0 0 30px;">Parameterwise</label>
+                            </div>
+                        </div>*@
+
+                    <div class="row my-row" id="firstpart">
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">From Date<span class="require" style="color:red">*</span></label>
+                                @Html.TextBoxFor(model => model.OnDate, new { @class = "form-control", @required = "true", @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">To Date<span class="require" style="color:red">*</span></label>
+                                @Html.TextBoxFor(model => model.OnDate1, new { @class = "form-control", @required = "true", @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                            </div>
+                        </div>
+                        @*<div class="row" id="secondpart">*@
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Unit<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.UId, ViewBag.unit as MultiSelectList, "-- Select Unit --", new { @class = "form-control" })
+
+                            </div>
+                        </div>
+                        @*<div class="col-md-6">
+                                <div class="form-group " id="subcat">
+                                    <label class="control-label text-right ">Area<span class="require" style="color:red">*</span></label>
+                                    @Html.DropDownListFor(model => model.AId, ViewBag.AreaList as MultiSelectList, "-- Select Area --", new { @class = "form-control" })
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group ">
+                                    <label class="control-label text-right ">From Date<span class="require" style="color:red">*</span></label>
+                                    @Html.TextBoxFor(model => model.OnDate, new { @class = "form-control",  @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group ">
+                                    <label class="control-label text-right ">To Date<span class="require" style="color:red">*</span></label>
+                                    @Html.TextBoxFor(model => model.OnDate1, new { @class = "form-control",  @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                                </div>
+                            </div>*@
+                        @*</div>*@
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Logbook Name<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.Logbook_Id, ViewBag.Loglist as MultiSelectList, "-- Select Logbook --", new { @class = "form-control", @required = "true" })
+
+                            </div>
+                        </div>
+                        <div class="col-md-12" id="parameters">
+                            <div class="form-group">
+                                <label class="control-label text-right ">Parameter<span class="require" style="color:red">*</span></label>
+
+                                @*@Html.DropDownListFor(model => model.Parameter, ViewBag.ParameterList as MultiSelectList, "-- Select Parameter --", new { @class = "form-control js-select2", @multiple = "multiple", @style = "height: 150px !important;min-width: 100%;" })*@
+                                @Html.DropDownListFor(model => model.Parameter, ViewBag.ParameterList as MultiSelectList, "-- Select Parameter --", new { @class = "form-control multiselect", @multiple = "multiple", @id = "Parameter" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+
+
+<script>
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+
+        ],
+        ordering: false
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        var msg = $('#subscribemsg').val();
+        if (msg != "") {
+
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: msg,
+                showConfirmButton: false,
+                timer: 3000
+            })
+        }
+
+    });
+</script>
+<script>
+    var s = $('#AId').val();
+    $('#UId').change(function () {
+
+        var a = $(this).val();
+        $.getJSON('/Admin/Fetchunitlogbook/' + a, function (data) {
+            var mkeopt = "";
+            if (data != null) {
+                $("#Logbook_Id").prop("disabled", false);
+
+
+                if (data.length > 0) {
+                    mkeopt = '<option value="">--Select Logbook--</option>';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    mkeopt += '<option value="' + result.AId + '"> ' + result.Name + ' </option>';
+                })
+                $('#Logbook_Id').html(mkeopt);
+
+            }
+        });
+    });
+</script>
+<script>
+    var c = $('#UId').val();
+    var kk = $('#Logbook_Id').val();
+
+    $(document).ready(function () {
+
+
+        if (c == null || c == "") {
+            $("#Logbook_Id").prop("disabled", true);
+        }
+        else {
+            $("#Logbook_Id").prop("disabled", false);
+        }
+        if (kk == null || kk == "") {
+            $("#Parameter").prop("disabled", true);
+        }
+        else {
+            $("#Parameter").prop("disabled", false);
+        }
+
+
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var day = ("0" + today.getDate()).slice(-2);
+        var month = ("0" + (today.getMonth() + 1)).slice(-2);
+        var todayDate = today.getFullYear() + "-" + month + "-" + day;
+        document.getElementById("OnDate").value = todayDate;
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var day = ("0" + today.getDate()).slice(-2);
+        var month = ("0" + (today.getMonth() + 1)).slice(-2);
+        var todayDate = today.getFullYear() + "-" + month + "-" + day;
+        document.getElementById("OnDate1").value = todayDate;
+    });
+</script>
+
+
+@*<script>
+        $("#radio1").click(function () {
+
+
+            $("#firstpart").show();
+            $("#secondpart").hide();
+
+        })
+        $("#radio2").click(function () {
+
+
+            $("#firstpart").hide();
+            $("#secondpart").show();
+        })
+
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+
+
+            $("#firstpart").hide();
+            $("#secondpart").hide();
+
+        });
+    </script>*@
+
+<script>
+
+    $('#Logbook_Id').change(function () {
+        var c = $('#UId').val();
+        var a = $(this).val();
+        $.getJSON('/Admin/FetchparameterName?id=' + a + '&id2=' + c, function (data) {
+            var mkeopt = "";
+            if (data != null) {
+                $("#Parameter").prop("disabled", false);
+
+
+                if (data.length > 0) {
+                    // mkeopt = '<option value="">--Select Parameter--</option>';
+                }
+                else {
+                    mkeopt = '<option value="">--No Record Found--</option>';
+                }
+                $.each(data, function (index, result) {
+                    // mkeopt += '<option value="' + result.id + '"> ' + result.ParameterName + ' </option>';
+                    mkeopt += '<option value="' + result.id + '"> ' + result.ParameterName + ' </option>';
+                })
+                $('#Parameter').html(mkeopt);
+
+            }
+        });
+    });
+</script>
+@*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2-bootstrap-css/1.4.6/select2-bootstrap.min.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.4/css/select2.min.css" rel="stylesheet" />
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.2.1/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.4/js/select2.min.js"></script>
+    <script>
+
+        $(".js-select2").select2({
+            closeOnSelect: false,
+            placeholder: "Placeholder",
+
+
+            allowClear: true,
+            tags: true
+
+
+        });
+    </script>*@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>*@
+<script>
+    function RunSelect2() {
+        $('#Parameter').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Parameter').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+
+<style>
+    .select2-selection--multiple {
+        overflow: hidden !important;
+        height: auto !important;
+    }
+
+    .select2-selection__clear {
+        display: none !important;
+    }
+</style>
+<script>
+    function RunSelect2() {
+        $('#Parameter').select2({
+            allowClear: true,
+            closeOnSelect: false,
+        }).on('select2:open', function () {
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAllClickHandler);
+            }, 0);
+        });
+
+        // Add onchange event to detect value changes
+
+    }
+
+    // Function to handle Select2 selection changes
+    function myCustomFunction(selectedValues) {
+        alert("Selected Areas: " + selectedValues);
+    }
+
+    // Function to select all options on clicking the group
+    var selectAllClickHandler = function () {
+        $(".select2-results__option .select2-results__group").unbind("click", selectAllClickHandler);
+        $('#Parameter').select2('destroy').find('option').prop('selected', true).end();
+        RunSelect2();
+    };
+
+    // Initialize Select2
+    RunSelect2();
+
+
+</script>
+
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+

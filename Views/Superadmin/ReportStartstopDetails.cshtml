@@ -1,0 +1,202 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "ReportStartstopDetails";
+    Layout = "~/Views/Shared/Superadmin.cshtml";
+    int c = 1;
+}
+
+
+
+
+
+<style>
+    .container-fluid {
+        padding: 0 32px 25px 226px;
+    }
+
+    @@media (min-width: 1200px) {
+        .container, .container-lg, .container-md, .container-sm, .container-xl {
+            /* max-width: 840px; */
+        }
+    }
+</style>
+
+<div class="container container-fluid min-h">
+
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info">
+                    <h4 class="m-b-0 text-white"> Start Stop Report Details</h4>
+                </div>
+                <div class="card-body">
+
+                    <input type="hidden" id="daterange" name="custId" value="@ViewBag.daterange">
+                    <div class="tab-content">
+                        <div class="table-responsive m-t-40">
+                            <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th> Equipment Name</th>
+                                        <th>Total </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (ViewBag.StartstopReportList != null)
+                                    {
+                                        foreach (Elogbook.Models.Master i in ViewBag.StartstopReportList)
+                                        {
+                                            <tr id="Category_@i.UId">
+                                                <td>@c</td>
+
+                                                <td>@i.EquipmentName</td>
+                                                @if (i.Total == null || i.Total == "" || i.Total == "undefind" || i.Time1 == null || i.Time1 == "" || i.Time1 == "undefind")
+                                                {
+                                                    <td>0 h: 0 m</td>
+                                                }
+                                                else
+                                                {
+                                                    <td>@i.Total h: @i.Time1 m</td>
+                                                }
+
+
+
+
+                                            </tr>
+                                            c++;
+                                        }
+
+                                    }
+
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th> Equipment Name</th>
+                                        <th>Total </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+@*<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">*@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/buttons/2.3.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.1/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+
+
+
+<script>
+
+    let Heading = "MEIL ANPARA ENERGY LTD. ";
+
+    let unitName = $("#daterange").val();
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            {
+                extend: 'excelHtml5',
+                text: 'Export Excel',
+                title: Heading,
+                messageTop:  unitName,
+                exportOptions: {
+                    modifier: {
+                        page: 'all',
+                    }
+                },
+                customize: function (xlsx) {
+                    var sheet = xlsx.xl.worksheets.sheet1;
+
+
+                    $(sheet).find('row:first')
+                        .before(
+                            '<row><c t="inlineStr" r="A1"><is><t>' + Heading + '</t></is></c></row>' +
+
+
+                            '<row><c t="inlineStr" r="A4"><is><t> Start stop Report Date on: ' + unitName + '</t></is></c></row>'
+                        );
+                }
+            }
+            ,
+            {
+                extend: 'pdfHtml5',
+                text: 'Export PDF',
+                title: Heading,
+                messageTop:  unitName,
+                customize: function (doc) {
+                    //doc.content.splice(0, 0, {
+                    //    text: Heading ,
+                    //    fontSize: 16,
+                    //    alignment: 'center',
+                    //    margin: [0, 0, 0, 12]
+                    //});
+                    doc.content.splice(1, 0, {
+                        text: 'Report Date on: ' + unitName,
+                        fontSize: 10,
+                        alignment: 'center',
+                        margin: [0, 0, 0, 12]
+                    });
+                }
+            },
+            {
+                extend: 'csvHtml5',
+                text: 'Export CSV',
+                title: Heading,
+               // messageTop: logbookName,
+
+                customize: function (csv) {
+
+                    let customHeader = Heading + '\n'  + '\nGenerated on: ' + unitName + '\n\n';
+
+
+                    return customHeader + csv;
+                }
+            }
+
+        ]
+    });
+
+</script>
+
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

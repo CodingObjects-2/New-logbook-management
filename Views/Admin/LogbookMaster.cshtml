@@ -1,0 +1,330 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogbookMaster";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    int c = 1;
+}
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        @if (TempData["MSG"] != null)
+        {
+            <input type="hidden" value="@TempData["MSG"]" id="subscribemsg" />
+        }
+        else
+        {
+            <input type="hidden" value="" id="subscribemsg" />
+        }
+
+        <div class="card my-card">
+            <div class="card-body">
+                <div class="form-h5"><h5>Add/Edit Logbook Master</h5></div>
+
+                @using (Html.BeginForm("LogbookMaster", "Admin", FormMethod.Post, new { @class = "form-horizontal", @enctype = "multipart/form-data" }))
+                {
+                    <div class="row my-row">
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Select Department<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.Department_Id, ViewBag.Deparment as MultiSelectList, "-- Select Department --", new { @class = "form-control", @required = "true" })
+
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Logbook Name<span class="require" style="color:red">*</span></label>
+                                @Html.TextBoxFor(model => model.Logbook_Name, new { @class = "form-control", @placeholder = "Logbook Name", @required = "true" })
+                                @Html.HiddenFor(model => model.Logbook_Id)
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Logid<span class="require" style="color:red">*</span></label>
+                                @Html.TextBoxFor(model => model.Logbook_Code, new { @class = "form-control", @placeholder = "Logid ", @required = "true" })
+
+
+                            </div>
+                            <img id="qrImage" src="" alt="QR Code will appear here" style="width:200px;height:200px;border:1px solid #ccc;" name="Qrcode" />
+                        </div>
+                        <div class="col-md-6 col-lg-3 my-col">
+                            <div class="form-group">
+                                <label class="control-label text-right">Status</label>
+                                <div>
+                                    @Html.DropDownListFor(model => model.IsActive,
+                       new List<SelectListItem>
+                       {
+                           new SelectListItem { Text="ACTIVE", Value="True"},
+                           new SelectListItem { Text="DEACTIVE", Value="False"}
+                       }
+                       , new { @class = "form-control", @id = "ISActive" }
+                       )
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+
+                }
+            </div>
+        </div>
+
+        <div class="card-table">
+            <h4 class="my-table-name">Logbook Master List</h4>
+            <div class="my-table my-table-div">
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Id</th>
+                                <th> Name</th>
+                                <th>Logid</th>
+                                <th> Deparment Name</th>
+                                <th>Status</th>
+                                <th>Qrcode</th>
+                                <th>Edit</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody class="my-tbody">
+                            @if (ViewBag.LogbookList != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.LogbookList)
+                                {
+                                    <tr id="Category_@i.Logbook_Id">
+                                        <td>@c</td>
+                                        <td class="qr-name">@i.Logbook_Name</td>
+                                        <td>@i.Logbook_Code</td>
+                                        <td>@i.Department_Id</td>
+
+                                        <td>
+                                            @if (i.IsActive == "True")
+                                            {
+                                                <a class="btn btn-success">ACTIVE</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="btn btn-danger">DEACTIVE</a>
+                                            }
+
+                                        </td>
+                                        <td><a><img src="@i.Qrcode" style="width:100px;height:100px" alt="Base64 Image" class="thumbnail" download /></a></td>
+
+                                        <td>
+                                            <a href="/Admin/LogbookMaster/@i.Logbook_Id">
+                                                <i class="fa fa-edit" font-size:48px;color:red></i>&nbsp;
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a style="padding-left:10px;" onclick="DeleteLogbook(@i.Logbook_Id)" href="javascript:void(0)" data-toggle="tooltip" data-original-title="Remove"> <i class="fa fa-close text-danger"></i> </a>
+
+                                        </td>
+                                    </tr>
+                                    c++;
+                                }
+
+                            }
+
+                        </tbody>
+                        <!-- <tfoot>
+                             <tr>
+                                 <th>Id</th>
+                                 <th> Name</th>
+                                 <th>Logid</th>
+                                 <th> Deparment Name</th>
+                                 <th>Status</th>
+                                 <th>Edit</th>
+                                 <th>Delete</th>
+                             </tr>
+                         </tfoot> -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Popup -->
+<div id="imageModal" style="display: none; position: fixed; top: 20%; left: 30%; width: 40%; background: white; padding: 20px; box-shadow: 0 0 10px black;">
+    <img id="modalImage" src="" style="width: 100%; height: auto;" />
+    <br /><br />
+    <a id="downloadLink" href="#" download="image.png" class="btn btn-primary">Download</a>
+    <br /><br />
+    <button onclick="closeModal()">Close</button>
+</div>
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+
+
+<script>
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+
+        ],
+        ordering: false
+    });
+</script>
+<script>
+    $(document).ready(function () {
+
+        var msg = $('#subscribemsg').val();
+        if (msg != "") {
+
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: msg,
+                showConfirmButton: false,
+                timer: 3000
+            })
+        }
+
+    });
+</script>
+
+
+<script>
+    function DeleteLogbook(id) {
+
+        Swal.fire({
+            title: 'Are you sure?',
+
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.getJSON('/Admin/DeleteLogbookMaster/' + id, function (data) {
+                    if (data != '') {
+                        $('#Category_' + id).remove();
+                        Swal.fire(
+                            'Deleted!',
+                            'Data Delete Successfully.',
+                            'success'
+                        )
+
+                    }
+                });
+
+            }
+            else {
+
+            }
+        })
+    }
+</script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+        $(document).ready(function () {
+            $('#Logbook_Name').on('input', function () {
+                debugger
+                var name = $(this).val();
+
+                if (name.length > 0) {
+                    $.ajax({
+                        url: '@Url.Action("Generate", "Admin")',
+                        type: 'POST',
+                        data: { name: name },
+                        success: function (data) {
+                            if (data && data.imageData) {
+                                $('#qrImage').attr('src', data.imageData);
+                            }
+                        }
+                    });
+                } else {
+                    $('#qrImage').attr('src', '');
+                }
+            });
+        });
+</script>
+
+@*<script>
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const downloadLink = document.getElementById('downloadLink');
+
+        thumbnails.forEach(img => {
+            img.addEventListener('click', () => {
+                modalImage.src = img.src;
+                downloadLink.href = img.src;
+                modal.style.display = 'block';
+            });
+        });
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+    </script>*@
+@*<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#example23 img").on("click", function () {
+                var clickedSrc = $(this).attr("src");
+                var imageList = [];
+
+                // Gather all image src from the table
+                $("#example23 img").each(function () {
+                    imageList.push($(this).attr("src"));
+                });
+
+                // Check if the clicked image src exists in the list
+                if (imageList.includes(clickedSrc)) {
+                    // Create a temporary link element to download
+                    var link = document.createElement('a');
+                    link.href = clickedSrc;
+                    link.download = clickedSrc.split('/').pop(); // Take only filename
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            });
+        });
+    </script>*@
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#example23 ").on("click", ".thumbnail", function () {
+            var img = $(this);
+            var row = img.closest('tr');
+            var name = row.find('.qr-name').text().trim();
+            var imgSrc = img.attr('src');
+
+            // Create a temporary <a> to trigger download
+            var link = document.createElement('a');
+            link.href = imgSrc;
+            link.download = name + ".png"; // Save as Name.png
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+    });
+</script>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

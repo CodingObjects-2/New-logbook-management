@@ -1,0 +1,261 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogbookStartStopPreview";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    int c = 1;
+}
+
+
+@if (ViewBag.EquipmentList != null)
+{
+    <!DOCTYPE html>
+    <html lang="en">
+
+
+    <body class="fix-header fix-sidebar card-no-border">
+
+        <div id="main-wrapper">
+
+
+
+            <div class="page-wrapper">
+                <div class="container-fluid">
+                    <div class="page-heading-area">
+                        <div class="page-heading">
+
+                            <div class="page-heading-area">
+                                
+                                
+                            </div>
+                           
+                                <div class="my-table">
+                                    <div class="table-top">
+                                        <div class="row no-gutters">
+                                            <div class="col-4 col-md-2 col-lg-2">
+                                                <div class="table-tab table-tab-logo">
+                                                    <img src="../assets/images/table-logo.png" alt="table-logo" class="table-logo">
+                                                </div>
+                                            </div>
+                                            <div class="col-8 col-md-3 col-lg-4">
+                                                <div class="table-tab table-tab-name">
+                                                    <h4> MEIL ANPARA ENERGY LTD . <br>(A MEIL Group Company)</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-3 col-lg-3">
+                                                <div class="table-tab">
+                                                    <h5>@ViewBag.logbookname</h5>
+                                                    @*<p class="approved-p"> <span>approved by</span> <small>:</small> <span>Person name</span> </p>*@
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-4 col-lg-3">
+                                                <div class="table-tab">
+                                                    @if (ViewBag.Logbookcode != null)
+                                                    {
+                                                        <p> <span>Log Id</span>    <small>:</small>  <span>@ViewBag.Logbookcode</span> </p>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p> <span>Log Id</span>    <small>:</small>  <span></span> </p>
+                                                    }
+                                                    @*<p> <span>Issue No.</span>   <small>:</small>  <span>01</span> </p>
+                                                    <p> <span>Issue Date</span>  <small>:</small>  <span>01-04-2020 </span> </p>
+                                                    <p> <span>Rev. No.</span>    <small>:</small>  <span>03</span> </p>
+                                                    <p> <span>Rev. Date</span>   <small>:</small>  <span>13-06-2024 </span> </p>*@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table" id="example23">
+                                            <thead class="thead-dark">
+                                                <tr class="my-thead-tr">
+                                                    <th rowspan="2" colspan="1" class="s-no">S.No.</th>
+                                                  
+                                                    <th rowspan="2" colspan="1" class="my-description table-left">Equipment Name</th>
+                                                    
+                                                    <th rowspan="1" colspan="2">MORNING</th>
+                                                  
+
+                                                    <th rowspan="2" colspan="1">Total R/hrs</th>
+                                                </tr>
+                                                <tr class="my-thead-tr">
+                                                    <th rowspan="1" class="time-row">Start Time</th>
+                                                    <th rowspan="1" class="time-row">Stop Time</th>
+
+                                                  
+
+                                                </tr>
+                                            </thead>
+                                            <tbody class="my-tbody">
+                                                @if (ViewBag.EquipmentList != null)
+                                                {
+
+                                                    foreach (Elogbook.Models.Master item in ViewBag.EquipmentList)
+                                                    {
+                                                        <tr>
+
+                                                            <td>@c</td>
+                                                           
+                                                            <td class="my-description table-left">@item.EquipmentName</td>
+                                                           
+                                                            <td><input type="time" id="value1_@c" name="appt" style="text-align:center"></td>
+                                                            <td><input type="time" id="value2_@c" name="appt" style="text-align:center" onchange="getval('@c');"></td>
+
+                                                       
+
+                                                            <td><input type="text" id="value7_@c" style="text-align:center" name="appt" readonly></td>
+                                                           
+
+                                                        </tr>
+                                                        c++;
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                        @*<div class="navigation">
+
+                                            <input type="button" value="Submit" name="SaveData" id="btnSaveData" class="next" />
+                                        </div>*@
+                                    </div>
+                                </div>
+                           
+
+                        </div>
+                    </div>
+                    
+
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+    </body>
+</html>
+}
+
+
+<script src="~/assets/plugins/jquery/jquery.min.js"></script>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    var pr = 1;
+    $("#example23").find("tr:gt(1)").each(function () {
+         
+        flatpickr("#value1_" + pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K",
+        });
+        flatpickr("#value2_" + pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K", // 12-hour format
+        });
+        flatpickr("#value3_" + pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K", // 12-hour format
+        });
+        flatpickr("#value4_" + pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K", // 12-hour format
+        });
+        flatpickr("#value5_" + pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K", // 12-hour format
+        });
+        flatpickr("#value6_" + pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K", // 12-hour format
+        });
+
+        pr++;
+    })
+</script>
+@*<script>
+        flatpickr("#value2_"+pr, {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "h:i K", // 12-hour format
+        });
+    </script>*@
+<script>
+    function getval(id) {
+         
+        function parseTime(timeString) {
+
+            var timeParts = timeString.match(/(\d+):(\d+) (\w+)/);
+            var hours = parseInt(timeParts[1]);
+            var minutes = parseInt(timeParts[2]);
+            var period = timeParts[3];
+
+
+            if (period === "PM" && hours < 12) {
+                hours += 12;
+            }
+            if (period === "AM" && hours === 12) {
+                hours = 0;
+            }
+
+            return new Date(2024, 0, 1, hours, minutes, 0);
+        }
+        var time1 = $('#value1_' + id).val();
+        var time2 = $('#value2_' + id).val();
+       
+        var date1 = parseTime(time1);
+        var date2 = parseTime(time2);
+      
+
+         
+
+        if (date2 <= date1) {
+            date2.setDate(date2.getDate() + 1);
+        }
+       
+
+        var diffMs = date2 - date1;
+       
+        var diffHours = (diffMs / (1000 * 60));
+       
+        var totalMinutes = diffHours;
+
+        var hours = Math.floor(totalMinutes / 60);
+        var minutes = totalMinutes % 60;
+
+        
+        $('#value7_' + id).val(hours.toFixed(0) + " h : " + minutes.toFixed(0) + " min");
+       
+    }
+</script>
+
+
+
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript" src="http://ajax.cdnjs.com/ajax/libs/json2/20110223/json2.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+

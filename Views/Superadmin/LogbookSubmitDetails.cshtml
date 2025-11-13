@@ -1,0 +1,764 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogbookSubmitDetails";
+    Layout = "~/Views/Shared/Superadmin.cshtml";
+}
+
+<style>
+    .table-responsive {
+        max-height: 400px; /* Adjust the height as needed */
+        overflow-y: auto;
+    }
+
+    .my-thead-tr {
+        position: sticky;
+        top: 0;
+        background-color: #31a636 !important;
+        z-index: 99;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .my-tbody {
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        <div class="page-heading-area log-page-heading-area">
+            <div class="page-heading">
+
+                <div class="page-heading-area">
+                    <div class="page-heading">
+                        <h5 class="my-table-name" style="margin-bottom: 0 !important;">Set Log Book Table</h5>
+                    </div>
+
+                </div>
+                @if (ViewBag.valuelist != null)
+                {
+                    <div class="my-table">
+                        <div class="table-top">
+                            <div class="row no-gutters">
+                                <div class="col-4 col-md-2 col-lg-2">
+                                    <div class="table-tab table-tab-logo">
+                                        <img src="../assets/images/table-logo.png" alt="table-logo" class="table-logo">
+                                    </div>
+                                </div>
+                                <div class="col-8 col-md-3 col-lg-4">
+                                    <div class="table-tab table-tab-name">
+                                        <h4>MEIL ANPARA ENERGY LTD. <br>(A MEIL Group Company)</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 col-lg-3">
+                                    <div class="table-tab">
+
+                                        @if (ViewBag.LogbookName1 != null)
+                                        {
+                                            <h5>@ViewBag.LogbookName1</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5>AHP EQUIPMENTS RUNNING HOURS (DAILY LOG SHEET)</h5>
+                                        }
+                                        @*<p class="approved-p"> <span>approved by</span> <small>:</small> <span>Person name</span> </p>*@
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-lg-3">
+                                    <div class="table-tab">
+                                        @if (ViewBag.Logbookcode != null)
+                                        {
+                                            <p> <span>Log Id</span>    <small>:</small>  <span>@ViewBag.Logbookcode</span> </p>
+                                        }
+                                        else
+                                        {
+                                            <p> <span>Log Id</span>    <small>:</small>  <span></span> </p>
+                                        }
+                                        @*<p> <span>Rev. No.</span>    <small>:</small>  <span>03</span> </p>
+                                        <p> <span>Rev. Date</span>   <small>:</small>  <span>13-06-2024 </span> </p>*@
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead class="thead-dark">
+                                        <tr class="my-thead-tr">
+                                            <th rowspan="1" class="time-row">
+                                                Shift :<span>
+                                                    @if (ViewBag.Shiftname1 != null)
+                                                    {
+                                                        @ViewBag.Shiftname1
+                                                    }
+                                                </span>
+                                            </th>
+                                            <th rowspan="1" class="time-row">Date :<span>@ViewBag.approved.OnDate</span></th>
+                                            <th rowspan="1" class="time-row">
+                                                Unit :<span>
+                                                    @if (ViewBag.Unitname1 != null)
+                                                    {
+                                                        @ViewBag.Unitname1
+                                                    }
+                                                </span>
+                                            </th>
+
+
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table my-table-fix" id="example23">
+                                <thead class="thead-dark">
+                                    <tr class="my-thead-tr">
+                                        <th rowspan="2" colspan="1" class="fix-mytd s-no">S.No.</th>
+                                        <th rowspan="2" colspan="1" class="fix-mytd my-description table-left">Parameters</th>
+
+
+                                        <th rowspan="2" class="fix-mytd time-row">UOM</th>
+                                        <th rowspan="1" class="fix-mytd time-row" hidden>MIN</th>
+                                        <th rowspan="1" class="fix-mytd time-row">DESIGN</th>
+                                        <th rowspan="1" class="time-row" hidden>Uid</th>
+                                        <th rowspan="1" class="time-row" hidden>LogbookID</th>
+                                        <th rowspan="1" class="time-row" hidden>Shift ID</th>
+                                        @if (ViewBag.shifttimelist != null)
+                                        {
+                                            foreach (Elogbook.Models.Master item in ViewBag.shifttimelist)
+                                            {
+                                                <th rowspan="1" class="time-row">@item.TimeValue</th>
+
+                                            }
+                                        }
+
+                                    </tr>
+                                </thead>
+                                <tbody class="my-tbody" id="logbookfirst">
+                                    @if (ViewBag.valuelist != null)
+                                    {
+                                        int c = 1;
+                                        foreach (Elogbook.Models.Master item8 in ViewBag.valuelist)
+                                        {
+                                            <tr>
+
+                                                <td class="fix-mytd" value="@item8.id"><h6>@c</h6></td>
+
+                                                <td class="fix-mytd my-description table-left" value="@item8.Parameter" readonly><h6>@item8.ParameterName</h6></td>
+                                                <td class="fix-mytd" value="@item8.Uom_Id" readonly><h6>@item8.UomName</h6></td>
+                                                <td  class="fix-mytd"hidden><h6>@item8.LowerValue</h6></td>
+                                                <td class="fix-mytd"><h6>@item8.UpperValue</h6></td>
+                                                <td hidden><h6>@item8.UId</h6></td>
+                                                <td hidden><h6>@item8.Logbook_Id</h6></td>
+                                                @if (ViewBag.Shiftid != null)
+                                                {
+                                                    <td hidden><h6>@ViewBag.Shiftid</h6></td>
+                                                }
+
+                                                @if (item8.Time1 == null || item8.Time1 == "")
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time1" style="text-align:center" readonly></td>
+
+                                                }
+                                                else
+                                                {
+                                                    @*if (Convert.ToDecimal(item8.Time1) > Convert.ToDecimal(item8.UpperValue))
+                                                    {
+                                                        <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time1" style="text-align:center;color:red" readonly></td>
+
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time1" style="text-align:center" readonly></td>
+
+                                                    }*@
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time1" style="text-align:center" readonly></td>
+                                                }
+                                                @if (item8.Time2 == null || item8.Time2 == "")
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time2" style="text-align:center" readonly></td>
+
+                                                }
+                                                else
+                                                {
+                                                    @*if (Convert.ToDecimal(item8.Time2) > Convert.ToDecimal(item8.UpperValue))
+                                                    {
+                                                        <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time2" style="text-align:center;color:red" readonly></td>
+
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time2" style="text-align:center" readonly></td>
+
+                                                    }*@
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time2" style="text-align:center" readonly></td>
+                                                }
+                                                @if (item8.Time3 == null || item8.Time3 == "")
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time3" style="text-align:center" readonly></td>
+
+                                                }
+                                                else
+                                                {
+                                                    @*if (Convert.ToDecimal(item8.Time3) > Convert.ToDecimal(item8.UpperValue))
+                                                    {
+                                                        <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time3" style="text-align:center;color:red" readonly></td>
+
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time3" style="text-align:center" readonly></td>
+
+                                                    }*@
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time3" style="text-align:center" readonly></td>
+                                                }
+                                                @if (item8.Time4 == null || item8.Time4 == "")
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time4" style="text-align:center" readonly></td>
+
+                                                }
+                                                else
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time4" style="text-align:center" readonly></td>
+                                                }
+                                                @if (item8.Time5 == null || item8.Time5 == "")
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time5" style="text-align:center" readonly></td>
+
+                                                }
+                                                else
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time5" style="text-align:center" readonly></td>
+                                                }
+                                                @if (item8.Time6 == null || item8.Time6 == "")
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time6" style="text-align:center" readonly></td>
+
+                                                }
+                                                else
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time6" style="text-align:center" readonly></td>
+                                                }
+                                                @if (item8.Time7 == null || item8.Time7 == "")
+                                                {
+
+                                                }
+                                                else
+                                                {
+                                                    <td><input class="form-text" type="text" id="fname_@c" name="fname" value="@item8.Time7" style="text-align:center" readonly></td>
+                                                }
+                                            </tr>
+                                            c++;
+                                        }
+                                    }
+
+                                </tbody>
+                            </table>
+                            <div class="navigation">
+                                @*<button class="next" id="btnSaveData">Submit</button>*@
+                                @*<input type="button" value="Submit" name="SaveData" id="btnSaveData" class="next" />*@
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+
+            </div>
+        </div>
+
+        <div id="main">
+            <div class="accordion" id="faq">
+
+                <!-- dropdown-section-1 -->
+                @if (ViewBag.timeactivityDeatils != null)
+                {
+                    <div class="card">
+                        <div class="card-header" id="faqhead1">
+                            <a href="#" class="btn btn-header-link" data-toggle="collapse" data-target="#faq1"
+                               aria-expanded="true" aria-controls="faq1">Time Activity Details</a>
+                        </div>
+
+                        <div id="faq1" class="collapse show" aria-labelledby="faqhead1" data-parent="#faq">
+                            <div class="card-body">
+                                <div class="container-3">
+                                    <div id="button-form-group">
+                                        <div class="my-table my-table-div">
+                                            <div class="table-responsive">
+                                                <table id="tblCustomers" class="table" cellpadding="0" cellspacing="0">
+                                                    <thead class="thead-dark">
+                                                        <tr>
+                                                            <th class="tablelistclass">Equipments In PTW</th>
+                                                            <th class="tablelistclass" style="padding:0 40px!important;">Activity Details</th>
+                                                            <th style="width:150px" hidden>Equipment ID</th>
+                                                            <th style="width:150px" hidden>Unit ID</th>
+                                                            <th style="width:150px" hidden>Logbook Id</th>
+                                                            <th style="width:150px" hidden>Shift Id</th>
+                                                            <th style="width:150px" hidden> Id</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tfoot>
+                                                        <tr>
+                                                            @*<td>
+                            <select class="form-control8" name="cars" id="txtName">
+                                @if (ViewBag.Equipmentlist != null)
+                                {
+                                    foreach (Elogbook.Models.Master it in ViewBag.Equipmentlist)
+                                    {
+                                        <option value="@it.EId" readonly>@it.Name</option>
+                                    }
+                                }
+
+                            </select>
+                        </td>
+                        <td>
+                            <div class="col-lg-4 col-md-7 col-sm-12 form-group" id="button-form-group">
+                                <input type="text" id="ActivityDetailsId" class="form-control8" />
+                            </div>
+                        </td>*@
+                                                            @if (ViewBag.timeactivity != null)
+                                                            {
+                                                                <td><input type="hidden" id="Unitid" name="custId" value="@ViewBag.timeactivity.Logbook_Id"></td>
+                                                                <td><input type="hidden" id="logbookid" name="custId" value="@ViewBag.timeactivity.UId"></td>
+
+                                                            }
+                                                            @if (ViewBag.Shiftid != null)
+                                                            {
+                                                                <td><input type="hidden" id="shiftid" name="custId" value="@ViewBag.Shiftid"></td>
+                                                            }
+                                                            <td><input type="hidden" id="id" name="custId1"></td>
+
+                                                            @*<td><input type="button" id="btnAdd" value="Add" style="position: inherit; " /></td>*@
+                                                        </tr>
+                                                    </tfoot>
+                                                    <tbody class="my-tbody">
+                                                        @if (ViewBag.timeactivityDeatils != null)
+                                                        {
+                                                            int c = 1;
+                                                            foreach (Elogbook.Models.Master i in ViewBag.timeactivityDeatils)
+                                                            {
+                                                                <tr>
+                                                                    <td>@i.EId</td>
+
+                                                                    <td>@i.ActivitiesDetails</td>
+                                                                    <td hidden>@i.Equipmentinptw</td>
+                                                                    <td hidden>@i.UId</td>
+                                                                    <td hidden>@i.Logbook_Id</td>
+                                                                    <td hidden>@i.Shift_Id</td>
+                                                                    <td hidden>@i.id</td>
+                                                                    @*<td><input type="button" value="Remove" onclick="Remove(this)" /></td>*@
+                                                                </tr>
+                                                                c++;
+                                                            }
+                                                        }
+
+                                                    </tbody>
+                                                </table>
+                                                @*<input type="button" id="btnSaveData89" value="Save All" />*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                <div class="navigation"> </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- dropdown-section-2-->
+                <div class="card">
+                    <div class="card-header" id="faqhead2">
+                        <a href="#" class="btn btn-header-link collapsed" data-toggle="collapse" data-target="#faq2"
+                           aria-expanded="true" aria-controls="faq2">Equipment Running Status</a>
+                    </div>
+
+                    <div id="faq2" class="collapse" aria-labelledby="faqhead2" data-parent="#faq">
+                        <div class="card-body">
+                            <h4 class="my-table-name" style="margin-bottom: 12px !important;">Set Log Book Table</h4>
+
+                            @if (ViewBag.EquipmentlistDetails != null)
+                            {
+                                <div class="my-table" style="margin-bottom: 0 !important;">
+                                    <div class="table-top">
+                                        <div class="row no-gutters">
+                                            <div class="col-4 col-md-2 col-lg-2">
+                                                <div class="table-tab table-tab-logo">
+                                                    <img src="../assets/images/table-logo.png" alt="table-logo" class="table-logo">
+                                                </div>
+                                            </div>
+                                            <div class="col-8 col-md-3 col-lg-4">
+                                                <div class="table-tab table-tab-name">
+                                                    <h4>MEIL ANPARA ENERGY LTD. <br>(A MEIL Group Company)</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-3 col-lg-3">
+                                                <div class="table-tab">
+                                                    @if (ViewBag.LogbookName != null)
+                                                    {
+                                                        <h5>@ViewBag.LogbookName</h5>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h5>AHP EQUIPMENTS RUNNING HOURS (DAILY LOG SHEET)</h5>
+                                                    }
+
+                                                    <p class="approved-p"> <span>approved by</span> <small>:</small> <span>Person name</span> </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-4 col-lg-3">
+                                                <div class="table-tab">
+                                                    <p> <span>Form No.</span>    <small>:</small>  <span>LANPL / OPN / D / 02</span> </p>
+                                                    <p> <span>Rev. No.</span>    <small>:</small>  <span>03</span> </p>
+                                                    <p> <span>Rev. Date</span>   <small>:</small>  <span>13-06-2024 </span> </p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table">
+                                                <thead class="thead-dark">
+                                                    <tr class="my-thead-tr">
+                                                        <th rowspan="1" class="time-row">
+                                                            Shift :<span>
+                                                                @if (ViewBag.Shiftname != null)
+                                                                {
+                                                                    @ViewBag.Shiftname
+                                                                }
+                                                            </span>
+                                                        </th>
+                                                        <th rowspan="1" class="time-row">Date :<span>@DateTime.Now.Date.ToShortDateString()</span></th>
+                                                        <th rowspan="1" class="time-row">
+                                                            Unit :<span>
+                                                                @if (ViewBag.Unitname != null)
+                                                                {
+                                                                    @ViewBag.Unitname
+                                                                }
+                                                            </span>
+                                                        </th>
+                                                        <th rowspan="1" class="time-row">Time :<span>12:00</span></th>
+
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table" id="example231">
+                                            <thead class="thead-dark">
+                                                <tr class="my-thead-tr">
+                                                    <th rowspan="2" colspan="1" class="s-no">S.No.</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left">Parameters</th>
+                                                    <th rowspan="2" colspan="1" class="s-no" hidden>LogbookId</th>
+                                                    <th rowspan="2" colspan="1" class="s-no" hidden>UnitId</th>
+                                                    <th rowspan="2" colspan="1" class="s-no" hidden>Shiftid</th>
+
+                                                </tr>
+                                                <tr class="my-thead-tr">
+                                                    <th rowspan="2" class="time-row">@*Morning Shift*@ <br>(9:00)</th>
+                                                    <th rowspan="1" class="time-row">@*Mid shift*@ <br>(12:00)</th>
+                                                    <th rowspan="1" class="time-row">Remark <br>(9:00) </th>
+                                                    <th rowspan="1" class="time-row">Remark <br>(12:00) </th>
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody class="my-tbody">
+                                                @if (ViewBag.EquipmentlistDetails != null)
+                                                {
+                                                    int eq = 1;
+                                                    foreach (Elogbook.Models.Master e in ViewBag.EquipmentlistDetails)
+                                                    {
+                                                        <tr>
+                                                            <td value="@e.id"><h6>@eq</h6></td>
+                                                            <td class="my-description table-left" value="@e.EId"><h6>@e.Name</h6></td>
+                                                            <td hidden><h6>@e.Logbook_Id</h6></td>
+                                                            <td hidden><h6>@e.UId</h6></td>
+                                                            <td hidden><h6>@e.Shift_Id</h6></td>
+
+                                                            <td>
+                                                                <select class="col-md-12" name="cars" id="cars">
+                                                                    @if (e.Shift1 == "TRUE")
+                                                                    {
+                                                                        <option value="TRUE" selected>TRUE</option>
+
+                                                                    }
+                                                                    @if (e.Shift1 == "FALSE")
+                                                                    {
+
+                                                                        <option value="FALSE" selected>FALSE</option>
+
+                                                                    }
+                                                                    @if (e.Shift1 == "YES")
+                                                                    {
+
+                                                                        <option value="YES" selected>YES</option>
+
+                                                                    }
+                                                                    @if (e.Shift1 == "NO")
+                                                                    {
+
+                                                                        <option value="NO" selected>NO</option>
+
+                                                                    }
+                                                                    @if (e.Shift1 == "RUNNING")
+                                                                    {
+
+                                                                        <option value="RUNNING" selected>RUNNING</option>
+
+                                                                    }
+                                                                    @if (e.Shift1 == "STANDBY")
+                                                                    {
+
+                                                                        <option value="STANDBY" selected>STANDBY</option>
+
+                                                                    }
+
+                                                                    @if (e.Shift1 == "NOT AVAILABLE")
+                                                                    {
+
+                                                                        <option value="NOT AVAILABLE" selected>NOT AVAILABLE</option>
+
+                                                                    }
+                                                                    @if (e.Shift1 == "INPERMIT")
+                                                                    {
+
+                                                                        <option value="INPERMIT" selected>INPERMIT</option>
+                                                                    }
+                                                                    @*else
+                                                {
+                                                    <option value="True">True</option>
+                                                    <option value="False" selected>False</option>
+                                                }*@
+
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <select class="col-md-12" name="cars" id="cars">
+                                                                    @if (e.Shift2 == "TRUE")
+                                                                    {
+                                                                        <option value="TRUE" selected>TRUE</option>
+
+                                                                    }
+                                                                    @if (e.Shift2 == "FALSE")
+                                                                    {
+
+                                                                        <option value="FALSE" selected>FALSE</option>
+
+                                                                    }
+                                                                    @if (e.Shift2 == "YES")
+                                                                    {
+
+                                                                        <option value="YES" selected>YES</option>
+
+                                                                    }
+                                                                    @if (e.Shift2 == "NO")
+                                                                    {
+
+                                                                        <option value="NO" selected>NO</option>
+
+                                                                    }
+                                                                    @if (e.Shift2 == "RUNNING")
+                                                                    {
+
+                                                                        <option value="RUNNING" selected>RUNNING</option>
+
+                                                                    }
+                                                                    @if (e.Shift2 == "STANDBY")
+                                                                    {
+
+                                                                        <option value="STANDBY" selected>STANDBY</option>
+
+                                                                    }
+
+                                                                    @if (e.Shift2 == "NOT AVAILABLE")
+                                                                    {
+
+                                                                        <option value="NOT AVAILABLE" selected>NOT AVAILABLE</option>
+
+                                                                    }
+                                                                    @if (e.Shift2 == "INPERMIT")
+                                                                    {
+
+
+                                                                        <option value="INPERMIT" selected>INPERMIT</option>
+                                                                    }
+
+
+
+
+                                                                </select>
+                                                            </td>
+                                                            <td><input class=" col-md-12 form-text" type="text" id="fname2" name="fname" value="@e.Shift1Remarks" readonly></td>
+                                                            <td><input class=" col-md-12 form-text" type="text" id="fname3" name="fname" value="@e.Shift2Remarks" readonly></td>
+                                                        </tr>
+                                                        eq++;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                        <div class="navigation">
+                                            @*<button class="next">Submit</button>*@
+                                            @*<input type="button" value="Submit" name="SaveData" id="btnSaveData2" class="next" />*@
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- dropdown-section-3 -->
+                @if (ViewBag.activityeventDeatils.Logbook_Id != null)
+                {
+                    <div class="card">
+                        <div class="card-header" id="faqhead3">
+                            <a href="#" class="btn btn-header-link collapsed" data-toggle="collapse" data-target="#faq3"
+                               aria-expanded="true" aria-controls="faq3">Activities And Event</a>
+                        </div>
+
+                        <div id="faq3" class="collapse" aria-labelledby="faqhead3" data-parent="#faq">
+                            <div class="card-body">
+                                <div class="container-4">
+                                    <div class="form-section">
+                                        <h3>Add Activities/Event</h3>
+                                        <form>
+                                            <div class="row my-row activities-event">
+                                                @if (ViewBag.Activitieslist != null)
+                                                {
+                                                    foreach (Elogbook.Models.Master item in ViewBag.Activitieslist)
+                                                    {
+                                                        if (item.Shift_Id == "1")
+                                                        {
+                                                            <div class="col-md-4 my-col form-group">
+                                                                <label for="activities">Activities A Shift</label>
+                                                                <textarea id="activitiesae" name="activities" rows="4" readonly>@Html.Raw(item.Activities.Replace(Environment.NewLine, "<br />"))</textarea>
+                                                            </div>
+                                                        }
+
+                                                        if (item.Shift_Id == "2")
+                                                        {
+                                                            <div class="col-md-4 my-col form-group">
+                                                                <label for="activities">Activities B Shift</label>
+                                                                <textarea id="activitiesae34" name="activities" rows="4" readonly>@Html.Raw(item.Activities.Replace(Environment.NewLine, "<br />"))</textarea>
+                                                            </div>
+                                                        }
+
+                                                        if (item.Shift_Id == "3")
+                                                        {
+                                                            <div class="col-md-4 my-col form-group">
+                                                                <label for="activities">Activities C Shift</label>
+                                                                <textarea id="activitiesae35" name="activities" rows="4" readonly>@Html.Raw(item.Activities.Replace(Environment.NewLine, "<br />"))</textarea>
+                                                            </div>
+                                                        }
+                                                    }
+
+                                                }
+                                                @*<div class="  col-md-8 col-sm-12 form-group">
+                                            <label for="activities">Activities</label>
+                                            <textarea id="activitiesae" name="activities" rows="4" readonly>@Html.Raw(ViewBag.activityeventDeatils.Activities.Replace(Environment.NewLine, "<br />"))</textarea>
+                                        </div>*@
+
+                                            </div>
+
+
+                                            <div class="navigation">
+
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+                <!-- dropdown-section-4-->
+                <div class="card">
+                    <div class="card-header" id="faqhead4">
+                        <a href="#" class="btn btn-header-link collapsed" data-toggle="collapse" data-target="#faq4"
+                           aria-expanded="true" aria-controls="faq4">Attachment</a>
+                    </div>
+                    @if (ViewBag.Documentlist.File != null)
+                    {
+                        <div id="faq4" class="collapse" aria-labelledby="faqhead4" data-parent="#faq">
+                            <div class="card-body">
+                                <div class="container-2" style="display: block !important;padding: 0 0 0 0 !important;">
+                                    <div class="container-2" style="display: block !important;padding: 0 0 0 0 !important;">
+                                        <div class="row my-row">
+                                            <div class="col-md-6 my-col form-group">
+                                                <input type="file" class="form-control" id="FileUpload1" style="margin: 0 0 0 0 !important;" />
+                                            </div>
+                                            <div class="col-md-6 my-col form-group">
+                                                <a href="@ViewBag.Documentlist.File" class="btn my-btn" download>Download</a>
+                                            </div>
+                                            @*<div class="row">
+                                        <div class="col-md-6">
+                                            <input type="button" id="btnUpload" value="Upload Files" />
+                                        </div>
+                                    </div>*@
+                                            <input type="hidden" id="filelogbook" value="@ViewBag.Documentlist.Logbook_Id" />
+                                            <input type="hidden" id="fileuid" value="@ViewBag.Documentlist.UId" />
+                                            <input type="hidden" id="fileid" value="@ViewBag.Documentlist.id" />
+
+
+                                            <input type="hidden" value="@ViewBag.Documentlist.Shift_Id" id="fileshiftid" />
+
+
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                            <!--<div class="navigation">
+                <button class="next" id="btnUpload" value="Upload Files">Upload</button>-->
+                            @*<button class="next">Next</button>*@
+                            <!--</div>-->
+                        </div>
+
+                    }
+
+                    @*<div class="navigation">
+                <button class="prev">Previous</button>
+                <a class="next" href="/User/Approvedby?Uid=@ViewBag.approved.UId&Logbook_Id=@ViewBag.approved.Logbook_Id&Shift_Id=@ViewBag.approved.Shift_Id">Next</a>
+            </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<style>
+    .table-responsive {
+        max-height: 400px; /* Adjust the height as needed */
+        overflow-y: auto;
+    }
+
+    .my-thead-tr {
+        position: sticky;
+        top: 0;
+        background-color: #31a636 !important;
+        z-index: 9;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .my-tbody {
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+</style>

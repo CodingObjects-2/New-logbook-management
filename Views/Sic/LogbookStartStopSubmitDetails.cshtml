@@ -1,0 +1,221 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogbookStartStopSubmitDetails";
+    Layout = "~/Views/Shared/Siclayout .cshtml";
+    int c = 1;
+}
+
+
+
+@if (ViewBag.EquipmentList != null)
+{
+    <!DOCTYPE html>
+    <html lang="en">
+
+
+    <body class="fix-header fix-sidebar card-no-border">
+
+        <div id="main-wrapper">
+
+
+
+            <div class="page-wrapper">
+                <div class="container-fluid">
+                    <div class="page-heading-area">
+                        <div class="page-heading">
+
+                            <div class="page-heading-area">
+                                <div class="page-heading">
+                                    <h5 class="my-table-name" style="margin-bottom: 0 !important;">Set Log Book Table</h5>
+                                </div>
+
+                            </div>
+                            @if (ViewBag.StartStopLogbookList != null)
+                            {
+                                <div class="my-table">
+                                    <div class="table-top">
+                                        <div class="row no-gutters">
+                                            <div class="col-4 col-md-2 col-lg-2">
+                                                <div class="table-tab table-tab-logo">
+                                                    <img src="../assets/images/table-logo.png" alt="table-logo" class="table-logo">
+                                                </div>
+                                            </div>
+                                            <div class="col-8 col-md-3 col-lg-4">
+                                                <div class="table-tab table-tab-name">
+                                                    <h4> MEIL ANPARA ENERGY LTD. <br>(A MEIL Group Company)</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-3 col-lg-3">
+                                                <div class="table-tab">
+                                                    <h5>@ViewBag.logbookname</h5>
+                                                    @*<p class="approved-p"> <span>approved by</span> <small>:</small> <span>Person name</span> </p>*@
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-4 col-lg-3">
+                                                <div class="table-tab">
+                                                    @if (ViewBag.Logbookcode != null)
+                                                    {
+                                                        <p> <span>Log Id</span>    <small>:</small>  <span>@ViewBag.Logbookcode</span> </p>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p> <span>Log Id</span>    <small>:</small>  <span></span> </p>
+                                                    }
+                                                    @*<p> <span>Issue No.</span>   <small>:</small>  <span>01</span> </p>
+                                                    <p> <span>Issue Date</span>  <small>:</small>  <span>01-04-2020 </span> </p>
+                                                    <p> <span>Rev. No.</span>    <small>:</small>  <span>03</span> </p>
+                                                    <p> <span>Rev. Date</span>   <small>:</small>  <span>13-06-2024 </span> </p>*@
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table" id="example23">
+                                            <thead class="thead-dark">
+                                                <tr class="my-thead-tr">
+                                                    <th rowspan="2" colspan="1" class="s-no">S.No.</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left" hidden>Equipment Id</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left">Equipment Name</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left" hidden>Logbook</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left" hidden>Shift</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left" hidden>Unit</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left" hidden>Area</th>
+                                                    <th rowspan="2" colspan="1" class="my-description table-left" hidden>OnDate</th>
+                                                    <th rowspan="1" colspan="7">@ViewBag.shiftname</th>
+                                                    @*<th rowspan="1" colspan="2">DAY</th>
+                                                        <th rowspan="1" colspan="2">NIGHT</th>*@
+
+
+                                                </tr>
+                                                <tr class="my-thead-tr">
+                                                    <th rowspan="1" class="time-row">Start Time</th>
+                                                    <th rowspan="1" class="time-row">Stop Time</th>
+
+                                                    <th rowspan="1" class="time-row">Start Time</th>
+                                                    <th rowspan="1" class="time-row">Stop Time</th>
+
+                                                    <th rowspan="1" class="time-row">Start Time</th>
+                                                    <th rowspan="1" class="time-row">Stop Time</th>
+                                                    <th rowspan="2" colspan="1">Total R/hrs</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="my-tbody">
+                                                @if (ViewBag.StartStopLogbookList != null)
+                                                {
+
+                                                    foreach (Elogbook.Models.Master item in ViewBag.StartStopLogbookList)
+                                                    {
+                                                        <tr>
+
+                                                            <td>@c</td>
+                                                            <td class="my-description table-left" hidden>@item.EId</td>
+                                                            <td class="my-description table-left">@item.EquipmentName</td>
+                                                            <td class="my-description table-left" hidden>@item.Logbook_Id</td>
+                                                            <td class="my-description table-left" hidden>@item.Shift_Id</td>
+                                                            <td class="my-description table-left" hidden>@item.UId</td>
+                                                            <td class="my-description table-left" hidden>@item.AId</td>
+                                                            <td class="my-description table-left" hidden>@item.OnDate</td>
+                                                            <td><input type="time" id="value1_@c" name="appt" style="text-align:center" value="@item.Time1" readonly></td>
+                                                            <td><input type="time" id="value2_@c" name="appt" value="@item.Time2" style="text-align:center" readonly></td>
+
+                                                            <td><input type="time" id="value3_@c" name="appt" value="@item.Time3" readonly></td>
+                                                            <td><input type="time" id="value4_@c" name="appt" value="@item.Time4" onchange="getval('@c');" readonly></td>
+
+                                                            <td><input type="time" id="value5_@c" name="appt" value="@item.Time5" readonly></td>
+                                                            <td><input type="time" id="value6_@c" name="appt" value="@item.Time6" onchange="getval('@c');" readonly></td>
+
+                                                            <td><input type="text" value="@item.Total" id="value7_@c" style="text-align:center" name="appt" readonly></td>
+                                                            @*<td><span id="value7_@c"></span></td>*@
+                                                            @*<td><input type="text" id="value7_@c" name="appt"></td>*@
+
+                                                        </tr>
+                                                        c++;
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            }
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </body>
+</html>
+}
+else
+{
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon.png">
+
+    <!-- Bootstrap Core CSS -->
+    <link href="../assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- You can change the theme colors from here -->
+    <link href="css/colors/blue.css" id="theme" rel="stylesheet">
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body class="fix-header card-no-border">
+    <!-- ============================================================== -->
+    <!-- Main wrapper - style you can find in pages.scss -->
+    <!-- ============================================================== -->
+    <section id="wrapper" class="error-page">
+        <div class="error-box">
+            <div class="error-body text-center">
+                <h1>Oops...</h1>
+                @*<h3 class="text-uppercase">Sorry No Data Found </h3>*@
+                <p class="text-muted m-t-30 m-b-30">Sorry No Data Found</p>
+                <a href="/User/DataEntryLogbookSearch" class="btn btn-info btn-rounded waves-effect waves-light m-b-40">Back to Search</a>
+            </div>
+
+        </div>
+    </section>
+    <!-- ============================================================== -->
+    <!-- End Wrapper -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- All Jquery -->
+    <!-- ============================================================== -->
+    <script src="../assets/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap tether Core JavaScript -->
+    <script src="../assets/plugins/bootstrap/js/popper.min.js"></script>
+
+    <script src="../assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <!--Wave Effects -->
+    <script src="/js/waves.js"></script>
+</body>
+
+</html>
+@*<h5>Sorry No Record Found</h5>*@
+}
+
+<script src="~/assets/plugins/jquery/jquery.min.js"></script>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+

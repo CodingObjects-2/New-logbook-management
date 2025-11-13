@@ -1,0 +1,332 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "ViewDataentryLogbook";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    int mm = 1;
+}
+
+
+<div class="page-wrapper">
+    @if (ViewBag.type == "COLUMN")
+    {
+        if (ViewBag.DataentryLogbookList != null)
+        {
+            <div class="container-fluid">
+                <div class="page-heading-area log-page-heading-area">
+                    <div class="page-heading">
+
+                        <div class="page-heading-area">
+                            <div class="page-heading">
+                                <h5 class="my-table-name" style="margin-bottom: 0 !important;">Set Log Book Table</h5>
+                            </div>
+
+
+                        </div>
+
+                        <div class="my-table">
+                            <div class="table-top">
+                                <div class="row no-gutters">
+                                    <div class="col-4 col-md-2 col-lg-2">
+                                        <div class="table-tab table-tab-logo">
+                                            <img src="../assets/images/table-logo.png" alt="table-logo" class="table-logo">
+                                        </div>
+                                    </div>
+                                    <div class="col-8 col-md-3 col-lg-4">
+                                        <div class="table-tab table-tab-name">
+                                            <h4>MEIL ANPARA ENERGY LTD. <br>(A MEIL Group Company)</h4>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-3 col-lg-3">
+                                        <div class="table-tab">
+
+
+                                            <h5>@ViewBag.logbookname</h5>
+
+                                            @*<p class="approved-p"> <span>approved by</span> <small>:</small> <span>Person name</span> </p>*@
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 col-lg-3">
+                                        <div class="table-tab">
+                                            @if (ViewBag.Logbookcode != null)
+                                            {
+                                                <p> <span>Log Id</span>    <small>:</small>  <span>@ViewBag.Logbookcode</span> </p>
+                                            }
+                                            else
+                                            {
+                                                <p> <span>Log Id</span>    <small>:</small>  <span></span> </p>
+                                            }
+                                            @*<p> <span>Rev. No.</span>    <small>:</small>  <span>03</span> </p>
+                                            <p> <span>Rev. Date</span>   <small>:</small>  <span>13-06-2024 </span> </p>*@
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead class="thead-dark">
+                                            <tr class="my-thead-tr">
+                                                <th rowspan="1" class="time-row">
+                                                    Shift :<span>
+                                                        DAY
+                                                    </span>
+                                                </th>
+                                                @*<th rowspan="1" class="time-row">Date :<span>@ViewBag.mainvalue.OnDate</span></th>*@
+                                                <th rowspan="1" class="time-row">
+                                                    Unit :<span>
+                                                        UNIT1
+                                                    </span>
+                                                </th>
+
+
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table" id="example23">
+                                    <thead class="thead-dark">
+                                        <tr class="my-thead-tr">
+                                            @if (ViewBag.DataentryLogbookList != null)
+                                            {
+
+                                                foreach (Elogbook.Models.Master item in ViewBag.DataentryLogbookList)
+                                                {
+                                                    <th rowspan="2" colspan="1" class="s-no">@item.Column_Name</th>
+                                                }
+                                            }
+
+
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody class="my-tbody" id="logbookfirst">
+
+                                        <tr>
+                                            @if (ViewBag.DataentryLogbookList != null)
+                                            {
+
+                                                foreach (Elogbook.Models.Master item in ViewBag.DataentryLogbookList)
+                                                {
+                                                    <td value=""><input type="@item.Types_Name" id="fname_@item.SrNo" name="fname" readonly></td>
+                                                }
+                                            }
+
+
+
+                                        </tr>
+
+
+                                    </tbody>
+
+                                </table>
+
+
+
+
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+            </div>
+
+            }
+
+
+        }
+        else
+        {
+            if (ViewBag.DataentryLogbookList1 != null)
+            {
+                int d = 1;
+        <div class="container-fluid">
+            <div class="page-heading-area">
+                <div class="page-heading">
+
+
+                    <div class="my-table">
+                        <div class="table-top">
+                            <div class="row no-gutters">
+                                <div class="col-4 col-md-2 col-lg-2">
+                                    <div class="table-tab table-tab-logo">
+                                        <img src="../assets/images/table-logo.png" alt="table-logo"
+                                             class="table-logo">
+                                    </div>
+                                </div>
+                                <div class="col-8 col-md-3 col-lg-4">
+                                    <div class="table-tab table-tab-name">
+                                        <h4>MEIL ANPARA ENERGY LTD</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-3 col-lg-3">
+                                    <div class="table-tab">
+                                        <h5>@ViewBag.logbookname</h5>
+                                        @*<p class="approved-p">
+                                            <span>approved by</span> <small>:</small>
+                                            <span>Person name</span>
+                                        </p>*@
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-lg-3">
+                                    <div class="table-tab">
+                                        @if (ViewBag.Logbookcode != null)
+                                        {
+                                            <p> <span>Log Id</span>    <small>:</small>  <span>@ViewBag.Logbookcode</span> </p>
+                                        }
+                                        else
+                                        {
+                                            <p> <span>Log Id</span>    <small>:</small>  <span></span> </p>
+                                        }
+                                        @*<p> <span>Issue No.</span> <small>:</small> <span>01</span> </p>
+                                        <p> <span>Issue Date</span> <small>:</small> <span>01-04-2020 </span> </p>
+                                        <p> <span>Rev. No.</span> <small>:</small> <span>03</span> </p>
+                                        <p> <span>Rev. Date</span> <small>:</small> <span>13-06-2024 </span> </p>*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="tickmark">
+                                <thead class="thead-dark">
+                                    <tr class="my-thead-tr">
+                                        <th rowspan="2" colspan="1" class="s-no">S.No.</th>
+                                        @*<th rowspan="2" colspan="1" class="my-description table-left">
+                                            Equipment name
+                                        </th>
+                                        <th rowspan="2" colspan="1">A</th>
+                                        <th rowspan="2" colspan="1">B</th>
+                                        <th rowspan="2" colspan="1">C</th>*@
+                                        @if (ViewBag.DataentryLogbookList2 != null)
+                                        {
+                                            foreach (Elogbook.Models.Master item in ViewBag.DataentryLogbookList2)
+                                            {
+                                                int kk = ViewBag.DataentryLogbookList2.Count;
+                                                mm = (kk - 1);
+                                        <th rowspan="2" colspan="1">@item.Column_Name</th>
+                                            }
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody class="my-tbody">
+                                    @foreach (Elogbook.Models.Master item in ViewBag.DataentryLogbookList1)
+                                    {
+                                    <tr>
+                                        <td>
+                                            <h6>@d</h6>
+                                        </td>
+                                        <td class="my-description table-left">
+                                            <h6>@item.EquipmentName</h6>
+                                        </td>
+                                      
+                                                      
+                                                      
+                                                       @for (int j = 1; j <= mm; j++) // Inner loop for value 3
+                                                       {
+                                        <td>
+                                            <input type="@item.Types_Name" id="myTextBox1_@d" class="text-box" onclick="SetDefault(@d)" ondblclick="SetDefault1(@d)" readonly>
+                                        </td>
+                                           }
+                                       
+                                        @*<td class="my-description table-left">
+            <h6>@item.EquipmentName</h6>
+        </td>
+        <td>
+            <input type="text" id="myTextBox1_@d" class="text-box"onclick="SetDefault(@d)"ondblclick="SetDefault1(@d)"readonly>
+        </td>
+        <td>
+            <input type="text" id="myTextBox2_@d" class="text-box"onclick="SetDefault(@d)"ondblclick="SetDefault1(@d)"readonly>
+        </td>
+        <td>
+            <input type="text" id="myTextBox3_@d" class="text-box"onclick="SetDefault(@d)"ondblclick="SetDefault1(@d)"readonly>
+        </td>*@
+                                    </tr>
+                                        d++;
+                                    }
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                        @*<div class="my-form-btn">
+                            <button type="submit" class=" my-btn">submit</button>
+                        </div>*@
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        }
+    }
+
+</div>
+
+
+
+
+<script src="~/assets/plugins/jquery/jquery.min.js"></script>
+
+
+
+
+
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript" src="http://ajax.cdnjs.com/ajax/libs/json2/20110223/json2.js"></script>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+    .error {
+        border: 2px solid red;
+    }
+</style>
+@*<script>
+    $(document).ready(function () {
+
+        $('#myTextBox1').click(function () {
+            $('#myTextBox1').val('✓');
+            var a = 'YES'
+        });
+
+        $('#myTextBox1').dblclick(function () {
+            $('#myTextBox1').val('✗');
+        });
+       
+    });
+</script>*@
+@*<script>
+
+    function SetDefault(id) {
+         
+       /* $('#myTextBox1_'+id).click(function () {*/
+            $('#myTextBox1_'+id).val('✓');
+            
+       /* });*/
+
+       
+    }
+</script>
+
+<script>
+
+    function SetDefault1(id) {
+         
+        /*$('#myTextBox1_' + id).click(function () {*/
+        $('#myTextBox1_'+id).val('✗');
+        //    var a = 'YES'
+        //});
+
+
+    }
+</script>*@

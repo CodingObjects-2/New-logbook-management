@@ -1,0 +1,322 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogbookAllList";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    int c = 1;
+}
+
+
+<center><div id="divLoader" style="display:none;"><img src="~/Adminassets/assets/images/loading-gif.gif" alt="Loader" /></div></center>
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        @if (TempData["MSG"] != null)
+        {
+            <input type="hidden" value="@TempData["MSG"]" id="subscribemsg" />
+        }
+        else
+        {
+            <input type="hidden" value="" id="subscribemsg" />
+        }
+
+    <div id="testtttt">
+        <div class="card-table">
+            <h4 class="my-table-name">Logbook Submit List</h4>
+            <div class="my-table my-table-div">
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Id</th>
+                                <th> Logbook Name</th>
+                                <th> Unit Name</th>
+                                <th> Shift Name</th>
+                                <th>Approved By</th>
+                                <th>User Name</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody class="my-tbody">
+                            @if (ViewBag.LogbookList != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.LogbookList)
+                                {
+                                    <tr id="subCategory_@i.AId">
+                                        <td>@c</td>
+                                        <td>@i.Logbook_Name</td>
+                                        <td>@i.UnitName</td>
+                                        <td>@i.Shift_Name</td>
+                                        <td>@i.ApprovedName</td>
+                                        <td>@i.UserName</td>
+                                        <td>@i.OnDate</td>
+
+                                        <td>
+                                            @if (i.Status == "PENDING")
+                                            {
+                                                <a class="btn btn-warning" onclick="openModal('@i.id');">@i.Status</a>
+                                            }
+                                            else if (i.Status == "REJECT")
+                                            {
+                                                <a class="btn btn-danger" onclick="openModal('@i.id');">@i.Status</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="btn btn-success" onclick="openModal('@i.id');" style="color:white">@i.Status</a>
+                                            }
+
+                                        </td>
+                                        @*<td>
+                                            <a href="javascript:void(0)"onClick="alert('Working On It')">
+                                                <i class="fa fa-eye" font-size:48px;color:red></i>&nbsp;
+                                            </a>
+                                        </td>*@
+                                        <td>
+                                            <a href="/Admin/LogbookSubmitDetails?Uid=@i.UId&Shift_Id=@i.Shift_Id&Logbook_Id=@i.Logbook_Id&OnDate=@i.OnDate">
+                                                <i class="fa fa-eye" font-size:48px;color:red></i>&nbsp;
+                                            </a>
+                                        </td>
+
+                                    </tr>
+                                    c++;
+                                }
+
+                            }
+
+                        </tbody>
+                       <!-- <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th> Logbook Name</th>
+                                <th> Unit Name</th>
+                                <th> Shift Name</th>
+                                <th>Approved By</th>
+                                <th>User Name</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>View</th>
+                            </tr>
+                        </tfoot> -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<div id="Modal1" class="modal fade bd-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm" id="kkkkkkkkk">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #0f41ab;">
+                    <h5 class="modal-title" id="exampleModalLongTitle" style="color:white"> Status Change</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body row">
+                    <div class="col-md-12">
+                        <label class="control-label text-right">Change Status</label>
+                        <input type="hidden" id="bid" />
+                        <select id="b_status" class="form-control">
+                            <option value="PENDING">PENDING</option>
+                            <option value="COMPLETED" id="suc">COMPLETED</option>
+                            <option value="REJECT">REJECT</option>
+                        </select>
+                        <br />
+                        <input type="text" id="fname" placeholder="Reasons" name="fname" oninput="myFunction()" title="Please Fill The Reasons" style="width: 100%; margin-top: 6px; border: 1px solid #d3d2d2; border-radius: 4px; padding: 4px 18px; font-size: 14px;">
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" id="fill" class="btn btn-success" onclick="ChangeStatus()">Update</button>
+                    <button type="button" id="fill2" class="btn btn-primary" onclick="ChangeStatus2(0)">Update</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+    <script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+    <script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+    <script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+    <script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+    <script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+    <script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+    <script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+
+
+    <script>
+
+        $('#example23').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+
+            ],
+            ordering: false
+        });
+    </script>
+    <script>
+        $("#File1").change(function () {
+
+            if (this.files && this.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#profilepic8').visible = true;
+                    $('#profilepic8').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+
+            var msg = $('#subscribemsg').val();
+            if (msg != "") {
+
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: msg,
+                    showConfirmButton: false,
+                    timer: 3000
+                })
+            }
+            $("#fname").hide();
+            $("#fill2").hide();
+            var Tracking = $("#fname").val();
+            if (Tracking == "" || Tracking == null) {
+                $('#fill').hide();
+                $('#fill2').show();
+            }
+            else {
+                // btn.disabled = false;
+                $('#fill2').hide();
+                $('#fill').show();
+            }
+        });
+    </script>
+
+    <script>
+        function openModal(bid) {
+
+            $("#Modal1").modal("show");
+            $("#bid").val(bid);
+        }
+        function ChangeStatus() {
+
+            var bid = $("#bid").val();
+
+            var OrderStatus = $("#b_status").val();
+            var Reasons = $("#fname").val();
+            $("#divLoader").show();
+            $("#testtttt").hide();
+            $("#kkkkkkkkk").hide();
+            $.getJSON("/Admin/ChangeStatus?OrderId=" + bid + "&OrderStatus=" + OrderStatus + "&Reasons=" + Reasons, function (data) {
+                if (data == "1") {
+                    swal.fire({
+                        title: "Status Changed Successfully",
+                        text: "",
+                        type: "warning",
+
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonText: "OK",
+
+                    }).then(function () {
+
+                        location.reload();
+                        $("#testtttt").show();
+                        $("#divLoader").hide();
+                    })
+                }
+                else {
+                    swal.fire({
+                        title: "Status Changed Failed",
+                        text: "",
+                        type: "warning",
+
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonText: "OK",
+
+                    });
+                }
+            });
+        }
+    </script>
+
+    <script>
+        $('select').on('change', function () {
+
+            // var btn = document.getElementById('fill');
+            // var btn2 = document.getElementById('fill2');
+            var OrderStatus = $("#b_status").val();
+            if (OrderStatus == "REJECT") {
+                $("#fname").show();
+                var Tracking = $("#fname").val();
+                if (Tracking == "" || Tracking == null) {
+                    $('#fill').hide();
+                    $('#fill2').show();
+                }
+                else {
+                    // btn.disabled = false;
+                    $('#fill2').hide();
+                    $('#fill').show();
+                }
+
+            }
+            else {
+                $("#fname").hide();
+                //btn.disabled = false;
+                $('#fill2').hide();
+                $('#fill').show();
+            }
+        });
+        function ChangeStatus2(pid) {
+
+            if (pid == '0') {
+                swal.fire({
+                    title: "Please Fill Reasons",
+                    text: "",
+                    type: "warning",
+
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "OK",
+
+                });
+            }
+
+        }
+    </script>
+    <script>
+        function myFunction() {
+
+            var x = document.getElementById("fname").value;
+            if (x == "" || x == null) {
+                $('#fill').hide();
+                $('#fill2').show();
+            }
+            else {
+                $('#fill2').hide();
+                $('#fill').show();
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+

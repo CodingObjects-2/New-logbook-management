@@ -1,0 +1,170 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogHistory";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+    int c = 1;
+}
+
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        @if (TempData["MSG"] != null)
+        {
+            <input type="hidden" value="@TempData["MSG"]" id="subscribemsg" />
+        }
+        else
+        {
+            <input type="hidden" value="" id="subscribemsg" />
+        }
+        <div class="card my-card">
+            <div class="card-body">
+                <div class="form-h5"><h5>Log History</h5></div>
+
+                @using (Html.BeginForm("LogHistory", "Admin", FormMethod.Get, new { @class = "form-horizontal", @enctype = "multipart/form-data" }))
+                {
+                    <div class="row my-row">
+                        <div class="col-md-6 my-col">
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Select User Name<span class="require" style="color:red">*</span></label>
+                                @Html.DropDownListFor(model => model.User_Id, ViewBag.UserList as MultiSelectList, "-- Select Name --", new { @class = "form-control search-dropdown", @required = "true" })
+
+
+
+                            </div>
+
+                            <div class="form-group ">
+                                <label class="control-label text-right ">Select Date<span class="require" style="color:red">*</span></label>
+                                @Html.TextBoxFor(model => model.OnDate, new { @class = "form-control", @required = "true", @type = "date", @value = DateTime.Now.ToShortDateString() })
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+
+                }
+            </div>
+        </div>
+        <div class="card-table">
+            <h4 class="my-table-name">Log History List</h4>
+            <div class="my-table my-table-div">
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>SrNo</th>
+                                <th> Name</th>
+                                <th>PageUrl</th>
+                                <th>OnDate</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="my-tbody">
+                            @if (ViewBag.loglist != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.loglist)
+                                {
+                                    <tr id="Category_">
+                                        <td>@c</td>
+                                        <td>@i.User_Name</td>
+                                        <td>@i.PageUrl</td>
+                                        <td>@i.OnDate</td>
+
+
+                                    </tr>
+                                    c++;
+                                }
+
+                            }
+
+                        </tbody>
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="~/Adminassets/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+
+<script>
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+
+        ],
+        ordering: false
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        var msg = $('#subscribemsg').val();
+        if (msg != "") {
+
+            Swal.fire({
+                position: 'top-end',
+                icon: 'success',
+                title: msg,
+                showConfirmButton: false,
+                timer: 3000
+            })
+        }
+
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var today = new Date();
+        var day = ("0" + today.getDate()).slice(-2);
+        var month = ("0" + (today.getMonth() + 1)).slice(-2);
+        var todayDate = today.getFullYear() + "-" + month + "-" + day;
+        document.getElementById("OnDate").value = todayDate;
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('.search-dropdown').select2({
+            placeholder: "Search Name...",
+            allowClear: true
+        });
+    });
+</script>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

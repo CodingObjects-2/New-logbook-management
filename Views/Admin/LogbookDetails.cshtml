@@ -1,0 +1,523 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "LogbookDetails";
+    Layout = "~/Views/Shared/Adminlayout.cshtml";
+}
+
+<style>
+    .container-fluid {
+        padding: 0 32px 25px 226px;
+    }
+</style>
+
+<div class="container container-fluid min-h">
+
+    <div class="row">
+
+
+        <div class="col-lg-12">
+            <!-- Personal-Information -->
+            <div class="card" style="background-color: #d1dfe1">
+                <div class="card-body">
+                    <h4 class="header-title mt-0 mb-3">Logbook Details</h4>
+
+                    <hr />
+                    <div class="text-left">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <p class="text-muted" style="color: black !important"><strong> Logbook Name :</strong> <span class="ml-2">@ViewBag.logbook.Log_Id</span></p>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="text-muted"><strong style="color:blue">Unit Name: </strong> <span class="ml-2">@ViewBag.logbook.UId</span></p>
+                            </div>
+                            @*<p class="text-muted"><strong style="color:red">Due Amount: </strong> <span class="ml-2">@ViewBag.Orderdetailsp.DueAmount</span></p>*@
+                            @*<div class="col-md-3">
+                                    <p class="text-muted"><strong>Area Name:</strong> <span class="ml-2">@ViewBag.logbook.AId</span></p>
+                                </div>*@
+                            @*<div class="col-md-3">
+                                    @if (@ViewBag.logbook.Name != null)
+                                    {
+                                        <p class="text-muted"><strong>Equipment Name: </strong> <span class="ml-2">@ViewBag.logbook.Name</span></p>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-muted"><strong style="color:red"> System Name: </strong> <span class="ml-2">@ViewBag.logbook.Sys_Name</span></p>
+
+                                    }
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="col-lg-12">
+
+            <div class="card" style="background-color: #d1dfe1">
+                <div class="card-body">
+                    <h4 class="header-title mt-0 mb-3">Parameter Names</h4><div class="place-order">
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#exampleModal">Add New Parameter</button>
+                    </div>
+
+                    <hr />
+                    <div class="text-left">
+                        <div class="row">
+                            @if (ViewBag.ParameterList != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.ParameterList)
+                                {
+                                    <div class="col-md-3">
+
+                                        <p class="text-muted" style="color: black !important" id="product_@i.id"><strong>@i.ParameterName</strong> <a style="padding-left:10px;" onclick="DeleteParameter('@i.id')" href="javascript:void(0)" data-toggle="tooltip" data-original-title="Remove"> <i class="fa fa-close text-danger"></i> </a> @*<span class="ml-2">@ViewBag.logbook.Log_Id</span>*@</p>
+
+
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                    @*<div class="text-left">
+                            <div>
+                                <table>
+                                    <tbody>
+                                        @if (ViewBag.ParameterList != null)
+                                        {
+                                            foreach (Elogbook.Models.Master i in ViewBag.ParameterList)
+                                            {
+
+                                                <tr>
+                                                    @if (i.EId == null || i.EId == "")
+                                                    {
+                                                        <td><strong>@i.Sys_Name</strong></td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td><strong>@i.Parameter</strong></td>
+                                                    }
+
+
+
+
+
+                                                </tr>
+
+
+                                            }
+
+                                        }
+                                    </tbody>
+                                    </table>
+
+                                </div>
+
+
+
+                        </div>*@
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="col-lg-12">
+
+            <div class="card" style="background-color: #d1dfe1">
+                <div class="card-body">
+                    <h4 class="header-title mt-0 mb-3">Equipment Names</h4><div class="place-order">
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#exampleModal1">Add New Equipment</button>
+                    </div>
+
+                    <hr />
+                    <div class="text-left">
+                        <div class="row">
+                            @if (ViewBag.Equpmentlist != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.Equpmentlist)
+                                {
+                                    <div class="col-md-3">
+
+                                        <p class="text-muted" style="color: black !important"id="product2_@i.id"><strong>@i.Name</strong> <a style="padding-left:10px;" onclick="Deleteequipment('@i.id')" href="javascript:void(0)" data-toggle="tooltip" data-original-title="Remove"> <i class="fa fa-close text-danger"></i> </a> @*<span class="ml-2">@ViewBag.logbook.Log_Id</span>*@</p>
+
+
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title h5" id="exampleModalLabel1">Add New Parameter</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+
+                        <form class="my-form">
+
+                            <div class="form-group">
+                                <h3>Select Equipment Parameter</h3>
+                                <select class="form-control" id="Type" name="Type" multiple>
+
+                                    @*@Html.DropDownListFor(model => model.Parameter, ViewBag.ParameterListmod as MultiSelectList, "-- Select Parameter --", new{@class = "form-control"})*@
+                                    @if (ViewBag.ParameterListmod != null)
+                                    {
+                                        foreach (Elogbook.Models.Master item in ViewBag.ParameterListmod)
+                                        {
+                                            <option value="@item.id">@item.Name</option>
+                                        }
+                                    }
+
+
+                                    <input type="hidden" id="Logbook_Id" name="Logbook_Id" value="@ViewBag.logbook.Logbook_Id">
+                                    <input type="hidden" id="Aidnew" name="Logbook_Id" value="@ViewBag.logbook.AId">
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <h3>Select System Parameter</h3>
+                                <select class="form-control" id="Type1" name="Type" multiple>
+                                    @*@Html.DropDownListFor(model => model.Parameter, ViewBag.ParameterListmod as MultiSelectList, "-- Select Parameter --", new{@class = "form-control"})*@
+                                    @if (ViewBag.ParameterListmod1 != null)
+                                    {
+                                        foreach (Elogbook.Models.Master item in ViewBag.ParameterListmod1)
+                                        {
+                                            <option value="@item.id">@item.Name</option>
+                                        }
+                                    }
+
+
+                                    <input type="hidden" id="Logbook_Id" name="Logbook_Id" value="@ViewBag.logbook.Logbook_Id">
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                            <a class="btn btn-success" id="btnSaveData">Save</a>
+                        </form>
+
+                    </div>
+                    @*<div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-success">Save changes</button>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title h5" id="exampleModalLabel1">Add New Equipment</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+
+                        <form class="my-form">
+
+                            <div class="form-group">
+                                <h3>Select Equipment Running Status</h3>
+                                <select class="form-control" id="Type5" name="Type" multiple>
+
+                                    @if (ViewBag.Equpmentlistmod != null)
+                                    {
+                                        foreach (Elogbook.Models.Master item in ViewBag.Equpmentlistmod)
+                                        {
+                                            <option value="@item.id">@item.EquipmentName</option>
+                                        }
+                                    }
+
+
+                                    <input type="hidden" id="Logbook_Id" name="Logbook_Id" value="@ViewBag.logbook.Logbook_Id">
+                                    <input type="hidden" id="Aidnew" name="Logbook_Id" value="@ViewBag.logbook.AId">
+                                </select>
+                            </div>
+
+
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                            <a class="btn btn-success" id="btnSaveData1">Save</a>
+                        </form>
+
+                    </div>
+                    @*<div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-success">Save changes</button>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<style>
+    .text-muted {
+        color: black !important;
+    }
+</style>
+<script src="~/assets/plugins/jquery/jquery.min.js"></script>
+<script>
+    $("#btnSaveData").click(function () {
+         
+        SaveParameter();
+    })
+</script>
+
+<script>
+    function SaveParameter() {
+         
+        var Logbook_Id = $("#Logbook_Id").val();
+        var Aid = $("#Aidnew").val();
+
+        var option_all = $("#Type option:selected").map(function () {
+            return $(this).val();
+        }).get().join(',');
+        var option_all2 = $("#Type1 option:selected").map(function () {
+            return $(this).val();
+        }).get().join(',');
+
+        var selectedValues = option_all;
+        var selectedValues2 = option_all2;
+
+        $.getJSON('/Admin/SaveParameter?id=' + Logbook_Id + '&parameter=' + selectedValues + '&parameter1=' + selectedValues2, function (data) {
+            if (data != '') {
+                //$('#product_' + id).remove();
+                //Swal.fire(
+                //    'Deleted!',
+                //    'Logbook Delete Successfully.',
+                //    'success'
+                //)
+                alert('Data Save');
+                window.location.href = '/Admin/LogbookDetails?Logbook_Id=' + Logbook_Id + '&Aid=' + Aid;
+            }
+        });
+
+
+    }
+</script>
+<script>
+    $("#btnSaveData1").click(function () {
+         
+        SaveParameter1();
+    })
+</script>
+
+<script>
+    function SaveParameter1() {
+         
+        var Logbook_Id = $("#Logbook_Id").val();
+        var Aid = $("#Aidnew").val();
+
+        var option_all = $("#Type5 option:selected").map(function () {
+            return $(this).val();
+        }).get().join(',');
+
+
+        var selectedValues = option_all;
+
+
+        $.getJSON('/Admin/SaveParameter1?id=' + Logbook_Id + '&parameter=' + selectedValues, function (data) {
+            if (data != '') {
+                //$('#product_' + id).remove();
+                //Swal.fire(
+                //    'Deleted!',
+                //    'Logbook Delete Successfully.',
+                //    'success'
+                //)
+                alert('Data Save');
+                window.location.href = '/Admin/LogbookDetails?Logbook_Id=' + Logbook_Id + '&Aid=' + Aid;
+            }
+        });
+
+
+    }
+</script>
+
+<script>
+    function DeleteParameter(id) {
+         
+        Swal.fire({
+            title: 'Are you sure?',
+
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.getJSON('/Admin/Deletetimebaseparameter/' + id, function (data) {
+                    if (data != '') {
+                        $('#product_' + id).remove();
+                        Swal.fire(
+                            'Deleted!',
+                            'Parameter Delete Successfully.',
+                            'success'
+                        )
+
+                    }
+                });
+
+            }
+            else {
+
+            }
+        })
+    }
+</script>
+<script>
+    function Deleteequipment(id) {
+         
+        Swal.fire({
+            title: 'Are you sure?',
+
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.getJSON('/Admin/Deleteequipment/' + id, function (data) {
+                    if (data != '') {
+                        $('#product2_' + id).remove();
+                        Swal.fire(
+                            'Deleted!',
+                            'Equipment Delete Successfully.',
+                            'success'
+                        )
+
+                    }
+                });
+
+            }
+            else {
+
+            }
+        })
+    }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    function RunSelect2() {
+        $('#Type').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+             
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+         
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Type').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+
+<script>
+    function RunSelect2() {
+        $('#Type1').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+             
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+         
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Type1').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+<script>
+    function RunSelect2() {
+        $('#Type5').select2({
+            allowClear: true,
+            closeOnSelect: false,
+
+        }).on('select2:open', function () {
+             
+
+            setTimeout(function () {
+                $(".select2-results__option .select2-results__group").bind("click", selectAlllickHandler);
+            }, 0);
+
+        });
+    }
+
+    RunSelect2();
+
+
+    var selectAlllickHandler = function () {
+         
+        $(".select2-results__option .select2-results__group").unbind("click", selectAlllickHandler);
+        $('#Type5').select2('destroy').find('option').prop('selected', 'selected').end();
+        RunSelect2();
+    };
+</script>
+<style>
+    .select2-selection--multiple {
+        overflow: hidden !important;
+        height: auto !important;
+    }
+
+    .select2-selection__clear {
+        display: none !important;
+    }
+
+    .select2-search__field {
+        width: auto !important;
+    }
+</style>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -1,0 +1,100 @@
+﻿@model Elogbook.Models.Master
+@{
+    ViewBag.Title = "AllLogbook";
+    Layout = "~/Views/Shared/Userlayout.cshtml";
+    int c = 1;
+}
+
+
+<div class="page-wrapper">
+    <div class="container-fluid">
+        <div class="card-table">
+            <h4 class="my-table-name">Logbook List</h4>
+            <div class="my-table my-table-div">
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Id</th>
+                                <th>Logbook Id</th>
+                                <th>Logbook Name</th>
+                                <th>Type</th>
+
+                            </tr>
+                        </thead>
+                        <tbody class="my-tbody">
+                            @if (ViewBag.LogbookList != null)
+                            {
+                                foreach (Elogbook.Models.Master i in ViewBag.LogbookList)
+                                {
+                                    <tr id="product_@i.Logbook_Id">
+                                        <td>@c</td>
+                                        <td>@i.Logbook_Code</td>
+                                        <td>@i.Logbook_Name</td>
+                                        <td>@i.Types_Id</td>
+
+                                    </tr>
+                                    c++;
+                                }
+
+                            }
+
+                        </tbody>
+                        <!-- <tfoot>
+                            <tr>
+                                <th>Id</th>
+                                <th>Logbook Id</th>
+                                <th>Logbook Name</th>
+                                <th>Type</th>
+                            </tr>
+                        </tfoot> -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="/assets/js/jquery.slimscroll.js"></script>
+<script src="/assets/js/sidebarmenu.js"></script>
+<script src="/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="~/Adminassets/assets/plugins/jquery/jquery.min.js"></script>
+<script src="~/Adminassets/assets/js/jquery.slimscroll.js"></script>
+<script src="~/Adminassets/assets/js/sidebarmenu.js"></script>
+<script src="~/Adminassets/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+<script src="~/Adminassets/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+<script src="~/Adminassets/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+<script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+<script src="/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+<script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+
+
+
+@*<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>*@
+
+
+<script>
+
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+
+        ],
+        ordering: false
+    });
+</script>
+
+
+
+

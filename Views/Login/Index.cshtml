@@ -1,0 +1,175 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login || Elogbook</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--===============================================================================================-->
+    <link rel="icon" type="image/png" href="~/Login_v1/images/icons/favicon.ico" />
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/vendor/bootstrap/css/bootstrap.min.css">
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/vendor/animate/animate.css">
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/vendor/css-hamburgers/hamburgers.min.css">
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/vendor/select2/select2.min.css">
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/css/util.css">
+    <link rel="stylesheet" type="text/css" href="~/Login_v1/css/main.css">
+    <!--===============================================================================================-->
+</head>
+<body>
+
+    <div class="limiter">
+        <div class="container-login100">
+
+            <div class="wrap-login100" style="background-color: #fff; ">
+
+                <div class="login100-pic js-tilt" data-tilt>
+                    <img src="~/table-logo.png" alt="IMG">
+                   <span style="font-size: x-large;color:limegreen">Welcome To Elogbook</span>
+                    @*<img src="~/images/adminlogin.png" />*@
+                </div>
+
+                <form action="/Login/Index" method="post" class="login100-form validate-form">
+                    <span class="login100-form-title">
+                        <span style="color: limegreen; font-size: 24px; ">
+                            Hi !
+                            <br />
+                            Welcome Back
+                        </span>
+                        <br />
+                        @*<span style="font-size: 16px;">For lLgin Enter Your Employee ID And Password with your user type</span>*@
+                    </span>
+
+                    <div class="wrap-input100 validate-input" data-validate="Valid email is required: ex@abc.xyz">
+                        <input class="input100" type="text" name="Employee_Id" placeholder="Employee_Id">
+                        <span class="focus-input100"></span>
+                        <span class="symbol-input100">
+                            <i class="fa fa-envelope" aria-hidden="true"></i>
+                        </span>
+                    </div>
+
+                    <div class="wrap-input100 validate-input" data-validate="Password is required">
+                        <input class="input100" type="password" name="Password" placeholder="Password">
+                        <span class="focus-input100"></span>
+                        <span class="symbol-input100">
+                            <i class="fa fa-lock" aria-hidden="true"></i>
+                        </span>
+                    </div>
+
+                    <div class="container-login100-form-btn">
+                        <button class="login100-form-btn">
+                            Login
+                        </button>
+                    </div>
+
+                    <div class="text-center p-t-12">
+                        @if (TempData["MSG"] != null)
+                        {
+                            <div class="alert alert-info alert-dismissable">
+                                <button type="button" data-dismiss="alert" aria-hidden="true" class="close">×</button>
+                                <strong>@TempData["MSG"]</strong>
+                            </div>
+                        }
+                    </div>
+
+                    @*<div class="text-center p-t-136">
+                        <a class="txt2" href="/home">
+                            Home Page
+                            <i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
+                        </a>
+                    </div>*@
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!--===============================================================================================-->
+    <script src="~/Login_v1/vendor/jquery/jquery-3.2.1.min.js"></script>
+    <!--===============================================================================================-->
+    <script src="~/Login_v1/vendor/bootstrap/js/popper.js"></script>
+    <script src="~/Login_v1/vendor/bootstrap/js/bootstrap.min.js"></script>
+    <!--===============================================================================================-->
+    <script src="~/Login_v1/vendor/select2/select2.min.js"></script>
+    <!--===============================================================================================-->
+    <script src="~/Login_v1/vendor/tilt/tilt.jquery.min.js"></script>
+    <script>
+		$('.js-tilt').tilt({
+			scale: 1.1
+		})
+    </script>
+    <!--===============================================================================================-->
+    <script src="~/Login_v1/js/main.js"></script>
+
+</body>
+</html>
+
+@*<script type="module">
+
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+    import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-messaging.js";
+   
+   
+
+   
+    const firebaseConfig = {
+       
+      
+        apiKey: "AIzaSyC3U4Wo3SXzHeokNRxrkPhKJRmplvSuCWI",
+        authDomain: "test-c48d9.firebaseapp.com",
+        projectId: "test-c48d9",
+        storageBucket: "test-c48d9.appspot.com",
+        messagingSenderId: "864378438670",
+        appId: "1:864378438670:web:7da7138d529764d6bfa85f",
+        measurementId: "G-TH5CHWKFSN"
+    };
+
+   
+    const app = initializeApp(firebaseConfig);
+
+
+    
+    const messaging = getMessaging(app);
+    getToken(messaging, { vapidKey: 'BJFzg7JJsf1yCW7hz1KugENQVFhuA7wb98tloSaeSA-jl4bw-upGwLpKc5pgU-z352OPmBK3nuzg2VbQ25Q_pDE' }).then((currentToken) => {
+        if (currentToken) {
+            $.ajax({
+                type: "POST",
+                url: "/Login/SetSession",
+                data: '{name: "' + currentToken + '" }',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                   
+                }
+            });
+            console.log('token-' + currentToken);
+
+        } else {
+            console.log('No registration token available. Request permission to generate one.');
+            requestPermission();
+        }
+    }).catch((err) => {
+        console.log('An error occurred while retrieving token. ', err);
+    });
+    function requestPermission() {
+        console.log('Requesting permission...');
+        Notification.requestPermission().then((permission) => {
+            if (permission === 'granted') {
+                console.log('Notification permission granted.');
+            }
+        });
+    }
+</script>*@

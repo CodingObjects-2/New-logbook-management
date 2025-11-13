@@ -1,0 +1,375 @@
+﻿
+@using Elogbook.Helpers;
+@{
+    EncryptDecrypt enc = new EncryptDecrypt();
+    HttpCookie logincookie = Request.Cookies["Elogbook"];
+    var currentUrl = Request.Url.AbsoluteUri;
+
+    try
+    {
+
+        if (logincookie == null)
+        {
+            TempData["MSG"] = "Please Login First";
+            Response.Redirect("/Login/Index");
+        }
+        else
+        {
+            if ((enc.Decrypt(logincookie.Values["User_Type"])) != "SUPER ADMIN")
+            {
+                TempData["MSG"] = "Please Login First";
+                Response.Redirect("/Login/Index");
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        TempData["MSG"] = "Please Login First";
+        Response.Redirect("/Login/Index");
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/logo-icon.png">
+    <title>MAEL Logbook</title>
+
+    <link href="/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/plugins/morrisjs/morris.css" rel="stylesheet">
+    <link href="/assets/css/style.css" rel="stylesheet">
+    <link href="/assets/css/my-style.css" rel="stylesheet">
+    <link href="/assets/css/colors/blue.css" id="theme" rel="stylesheet">
+    @*<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>*@
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css" integrity="sha512-q3eWabyZPc1XTCmF+8/LuE1ozpg5xxn7iO89yfSOd5/oKvyqLngoNGsx8jq92Y8eXJ/IRxQbEC+FGSYxtk2oiw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body class="fix-header fix-sidebar card-no-border">
+    <div class="preloader">
+        <svg class="circular" viewBox="25 25 50 50">
+            <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" />
+        </svg>
+    </div>
+    <input type="hidden" id="currentUrl" value="@currentUrl" />
+    <div id="main-wrapper">
+        <header class="topbar">
+            <nav class="navbar top-navbar navbar-expand-md navbar-light">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="javascript:void(0)">
+                       
+                        <span style="margin-left: -3px;">
+                            <img src="/assets/images/logo.png" alt="logo3" class="dark-logo" style="width:100px" />
+                            <img src="/assets/images/logo.png" alt="logo4" class="light-logo" style="width:100px" />
+                        </span>
+                    </a>
+                </div>
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto mt-md-0" style="align-items: center;">
+                        <li class="nav-item">
+                            <a class="menu-icon nav-link nav-toggler hidden-md-up text-muted waves-effect waves-dark"
+                               href="javascript:void(0)">
+                                <i class="mdi mdi-menu"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item m-l-20">
+                            <a class="menu-icon nav-link nav-toggler sidebartoggler hidden-sm-down text-muted waves-effect waves-dark"
+                               href="javascript:void(0)">
+                                <i class="mdi mdi-menu"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item m-l-0">
+                            <h5 class="my-table-name" style="margin-bottom: 0 !important;"></h5>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav my-lg-0" style="align-items: center;">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-muted text-muted waves-effect waves-dark" href="#"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="mdi mdi-bell-outline my-icon"></i>
+                                <div class="notify"><span class="point"></span></div>
+                            </a>
+                            @*<div class="dropdown-menu dropdown-menu-right scale-up my-profile-dropdown my-dropdown-menu">
+                                    <ul class="dropdown-user">
+                                        <li>
+                                            <a href="#">
+                                                <i class="mdi mdi-bell-outline"></i>
+                                                <p>Notifications <br><span>19 Jan, 2024 at 10:10 AM</span></p>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="mdi mdi-bell-outline"></i>
+                                                <p>Notifications <br><span>19 Jan, 2024 at 10:10 AM</span></p>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="mdi mdi-bell-outline"></i>
+                                                <p>Notifications <br><span>19 Jan, 2024 at 10:10 AM</span></p>
+                                            </a>
+                                        </li>
+                                        <li role="separator" class="divider"></li>
+                                        <li class="all-notifications">See all notifications</li>
+                                    </ul>
+                                </div>*@
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="user-name nav-link dropdown-toggle text-muted waves-effect waves-dark" href="#"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="mdi mdi-account-outline my-icon" style="margin-right: 6px;"></i>
+                                @if (logincookie.Values["User_Name"] != "" || logincookie.Values["User_Name"] != null)
+                                {
+                                    <span>@enc.Decrypt(logincookie["User_Name"].ToString())</span>
+                                }
+                                else
+                                {
+                                    <span>Super Admin</span>
+                                }
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right scale-up my-profile-dropdown">
+                                <ul class="dropdown-user">
+                                    <li>
+                                        <div class="dw-user-box">
+                                            <div class="u-text">
+                                                @if (logincookie.Values["User_Name"] != "" || logincookie.Values["User_Name"] != null)
+                                                {
+                                                    <i class="fa fa-user">@enc.Decrypt(logincookie["User_Name"].ToString())</i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fa fa-user">Super Admin</i>
+                                                }
+                                                @*<p class="text-muted">shift name</p>*@
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li role="separator" class="divider"></li>
+                                    @*<li><a href="javascript:void(0)"><i class="ti-user"></i> My Profile</a></li>*@
+                                    <li><a href="/Superadmin/ChangePassword"><i class="ti-settings"></i> Change Password</a></li>
+                                    <li><a href="/Login/Logout"><i class="ti-power-off"></i> Logout</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="left-sidebar">
+            <div class="scroll-sidebar">
+                <nav class="sidebar-nav">
+                    <ul id="sidebarnav" style=" overflow-Y: auto; max-height: 421px">
+                        <li class="nav-devider"></li>
+                        <li>
+                            <a class=" waves-effect waves-dark" href="/Superadmin" aria-expanded="false">
+                                <i class="mdi mdi-gauge"></i><span class="hide-menu">
+                                    Dashboard <span class="label label-rouded label-themecolor pull-right">
+                                    </span>
+                                </span>
+                            </a>
+                        </li>
+
+
+
+                        <li @TempData["User"]>
+                            <a class="has-arrow waves-effect" href="#" aria-expanded="false">
+                                <i class="fa fa-book" style="color:purple"></i>
+                                <span class="hide-menu">Sic Submit Logbook</span>
+                            </a>
+
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/DataEntryLogbookAllList"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Dataentry </a></li>
+                            </ul>
+
+                        </li>
+                        <li @TempData["User"]>
+                            <a class="has-arrow waves-effect" href="#" aria-expanded="false">
+                                <i class="fa fa-book" style="color:purple"></i>
+                                <span class="hide-menu">User Submit Logbook</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/LogbookAllList"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Time Based </a></li>
+
+                            </ul>
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/DataEntryuserLogbookAllList"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Dataentry </a></li>
+                            </ul>
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/StartStopLogbookAllList"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Start Stop </a></li>
+
+                            </ul>
+                        </li>
+                        <li @TempData["User"]>
+                            <a class="has-arrow waves-effect" href="#" aria-expanded="false">
+                                <i class="fa fa-book" style="color:purple"></i>
+                                <span class="hide-menu">Report</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/TimesBaseReport"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Timebase </a></li>
+
+                            </ul>
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/DataentryReport"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Data Entry </a></li>
+
+                            </ul>
+                            <ul aria-expanded="false" class="collapse">
+                                <li @TempData["UserList"]><a href="/Superadmin/ReportStartstop"><i class="fa fa-book" style="color:purple"></i>&nbsp;&nbsp; Start Stop </a></li>
+
+                            </ul>
+
+                        </li>
+                       
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+
+
+        @RenderBody()
+
+
+    </div>
+
+    <script src="/assets/plugins/jquery/jquery.min.js"></script>
+    <script src="/assets/plugins/bootstrap/js/popper.min.js"></script>
+    <script src="/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery.slimscroll.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/sidebarmenu.js"></script>
+    <script src="/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+    <script src="/assets/js/custom.min.js"></script>
+    <script src="/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+    <script src="/assets/plugins/raphael/raphael-min.js"></script>
+    <script src="/assets/plugins/morrisjs/morris.min.js"></script>
+    <script src="/assets/js/dashboard1.js"></script>
+    <script src="/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+   
+
+    <script>
+        $(function () {
+
+            setCheckboxSelectLabels();
+
+            $('.toggle-next').click(function () {
+                $(this).next('.checkboxes').slideToggle(400);
+            });
+
+            $('.ckkBox').change(function () {
+                toggleCheckedAll(this);
+                setCheckboxSelectLabels();
+            });
+
+        });
+        function setCheckboxSelectLabels(elem) {
+            var wrappers = $('.wrapper');
+            $.each(wrappers, function (key, wrapper) {
+                var checkboxes = $(wrapper).find('.ckkBox');
+                var label = $(wrapper).find('.checkboxes').attr('id');
+                var prevText = '';
+                $.each(checkboxes, function (i, checkbox) {
+                    var button = $(wrapper).find('button');
+                    if ($(checkbox).prop('checked') == true) {
+                        var text = $(checkbox).next().html();
+                        var btnText = prevText + text;
+                        var numberOfChecked = $(wrapper).find('input.val:checkbox:checked').length;
+                        if (numberOfChecked >= 4) {
+                            btnText = numberOfChecked + ' ' + label + ' selected';
+                        }
+                        $(button).text(btnText);
+                        prevText = btnText + ', ';
+                    }
+                });
+            });
+        }
+        function toggleCheckedAll(checkbox) {
+            var apply = $(checkbox).closest('.wrapper').find('.apply-selection');
+            apply.fadeIn('slow');
+
+            var val = $(checkbox).closest('.checkboxes').find('.val');
+            var all = $(checkbox).closest('.checkboxes').find('.all');
+            var ckkBox = $(checkbox).closest('.checkboxes').find('.ckkBox');
+
+            if (!$(ckkBox).is(':checked')) {
+                $(all).prop('checked', true);
+                return;
+            }
+
+            if ($(checkbox).hasClass('all')) {
+                $(val).prop('checked', false);
+            } else {
+                $(all).prop('checked', false);
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+@if (TempData["MSGSUCCESS"] != null)
+{
+    <script>
+            $(document).ready(function () {
+                $.toast({
+                    heading: 'Welcome To Elogbook',
+                    text: '@TempData["MSGSUCCESS"]',
+                    position: 'top-right',
+                    loaderBg: '#ff6849',
+                    icon: 'success',
+                    hideAfter: 3500,
+                    stack: 6
+                });
+            })
+
+    </script>
+}
+
+else
+if (TempData["MSGERROR"] != null)
+{
+    <script>
+        $(document).ready(function () {
+
+            $.toast({
+                heading: 'Welcome to Elogbook',
+                text: '@TempData["MSGERROR"]',
+                position: 'top-right',
+                loaderBg: '#ff6849',
+                icon: 'error',
+                hideAfter: 3500
+
+            });
+
+        })
+    </script>
+    <style>
+        .active {
+            background-color: red;
+            color: red;
+        }
+    </style>
+   
+}
+
+<script>
+    debugger
+    var kk = $("#currentUrl").val();
+
+    $.getJSON('/Admin/Savelog?id=' + kk, function (data) {
+
+
+    });
+</script>
+
+
+
+
